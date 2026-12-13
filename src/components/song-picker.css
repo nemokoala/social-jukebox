@@ -1,0 +1,197 @@
+.song-picker [role="tablist"] {
+  height: 46px;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-radius: 14px;
+}
+.song-picker [role="tab"] {
+  border-radius: 11px;
+  color: var(--dim);
+  font-weight: 700;
+}
+.song-picker [role="tab"][data-state="active"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.song-picker [data-slot="tabs"] {
+  gap: 16px;
+}
+.song-picker form {
+  flex-shrink: 0;
+}
+.song-picker input {
+  height: 50px;
+  min-width: 0;
+  font-size: 16px;
+  padding-inline: 15px;
+  background: #fff7;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  color: inherit;
+  box-shadow: none;
+}
+.dark .song-picker input {
+  background: #fff1;
+}
+.song-picker input::placeholder {
+  color: var(--dim);
+}
+.song-picker form button,
+.song-picker .link-add {
+  height: 50px;
+  border-radius: 13px;
+  background: #cb3909;
+  color: white;
+  padding-inline: 20px;
+  box-shadow: none;
+}
+.song-picker form button:disabled {
+  opacity: 1;
+  background: #d5cfc4;
+  color: #645e55;
+}
+.song-picker form button:enabled:hover,
+.song-picker .link-add:hover {
+  background: #af320b;
+}
+.picker-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 46px 0 16px;
+  color: var(--dim);
+  font-size: 14px;
+  word-break: keep-all;
+  gap: 23px;
+}
+.record-sleeve {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 84px;
+  transform: translateX(-18px) rotate(-9deg);
+  filter: drop-shadow(0 9px 6px #28140030);
+}
+.record-sleeve:before,
+.record-sleeve:after,
+.record-sleeve i {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.record-sleeve:before {
+  border-radius: 50%;
+  left: 46%;
+  width: 98%;
+  height: 98%;
+  top: 1%;
+  background:
+    radial-gradient(circle, #171513 0 3%, #ff7239 4% 24%, transparent 25%),
+    repeating-radial-gradient(#0004 0 1px, transparent 1px 3px),
+    repeating-conic-gradient(
+      from 20deg,
+      #12110f,
+      #555 36deg,
+      #111 80deg,
+      #272727 120deg,
+      #12110f 180deg
+    );
+}
+.record-sleeve:after {
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, #8d32094d, transparent 6%),
+    linear-gradient(transparent 57%, #ff652d 57%),
+    radial-gradient(circle at 50% 56%, #ffdf95 0 38%, transparent 39%), #ff652d;
+  box-shadow: 2px 0 4px #0004;
+}
+.record-sleeve i {
+  z-index: 1;
+  top: 56%;
+  bottom: 9%;
+  background: repeating-linear-gradient(#251b13 0 4px, transparent 4px 7px);
+  transform: skewY(-8deg);
+}
+.picker-results ul {
+  margin-top: 14px;
+}
+.picker-results li,
+.link-preview {
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 12px 2px;
+}
+.picker-results button {
+  border-radius: 50px;
+  min-height: 38px;
+  box-shadow: none;
+}
+.picker-results li p:first-child,
+.link-preview p:first-child {
+  font-weight: 650;
+}
+.picker-results li p + p,
+.link-preview p + p {
+  margin-top: 4px;
+  color: var(--dim);
+}
+.song-picker #song-link-hint {
+  color: var(--dim);
+}
+.song-picker [role="tabpanel"]:has(#song-link) .picker-empty {
+  padding-top: 11px;
+}
+@media (max-width: 639px), (max-height: 540px) {
+  .song-picker {
+    top: calc(var(--visible-top, 0px) + 12px);
+    translate: -50% 0;
+  }
+  .song-picker [data-slot="tabs"] {
+    gap: 12px;
+  }
+  .song-picker form button {
+    padding-inline: 13px;
+  }
+  .song-picker form [type="submit"] svg:not(.animate-spin) {
+    display: none;
+  }
+  .song-picker input {
+    padding-inline: 10px;
+  }
+  .picker-empty {
+    padding-top: 32px;
+  }
+  .picker-results li {
+    gap: 8px;
+  }
+  .picker-results li > div:first-child {
+    width: 58px;
+    height: 42px;
+  }
+  .picker-results li button {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 370px) {
+  .song-picker input::placeholder {
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) {
+  .song-picker .dialog-scale,
+  .record-sleeve {
+    display: none;
+  }
+  .picker-empty {
+    padding: 12px 0;
+  }
+  .song-picker {
+    gap: 10px;
+    padding-block: 13px;
+  }
+}

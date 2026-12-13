@@ -6,13 +6,13 @@ import { notFound } from "next/navigation";
 import { SearchDialog } from "@/components/SearchDialog";
 import { useQueryClient } from "@tanstack/react-query"; // Keep useQueryClient
 import { useRoomQuery, usePlaylistQuery } from "@/queries";
-import { PlaylistSong } from "@/types/types";
 import { Music, Plus, RefreshCw } from "lucide-react";
 import { Vinyl } from "@/components/brand/Vinyl";
 import { Waveform } from "@/components/brand/Waveform";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { RoomHeader } from "@/components/RoomHeader";
+import { StageLabel, RoomDeck, EmptyQueue } from "@/components/RoomStage";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function GuestRoom({
@@ -139,43 +139,23 @@ export default function GuestRoom({
     );
   }
 
-  const addSongLabel = t("btn_add_song");
-
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <RoomHeader
-        title={t("header_title")}
-        code={code || ""}
-        subtitle={t("header_code")}
-        rightElement={
-          <SearchDialog
-            roomId={roomId!}
-            trigger={
-              <Button size="sm" className="max-sm:hidden">
-                <Plus />
-                {addSongLabel}
-              </Button>
-            }
-          />
-        }
-      />
-
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 pt-5 pb-28 sm:px-6 sm:pb-10">
-        {/* 지금 재생 중 */}
+    <div className="listening-room">
+      <RoomHeader code={code} roomId={roomId} />
+      <main className="room-layout">
         <motion.section
+          className="room-stage"
           aria-labelledby="now-playing-heading"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
-          <h2
-            id="now-playing-heading"
-            className="mb-3 text-sm font-semibold text-muted-foreground"
-          >
+          <h2 id="now-playing-heading" className="sr-only">
             {t("now_playing")}
           </h2>
 
-          <div className="relative min-h-36 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <StageLabel active={!!currentSong} />
+          <div>
             <AnimatePresence mode="wait" initial={false}>
               {isPlaylistLoading ? (
                 <motion.div
@@ -197,57 +177,61 @@ export default function GuestRoom({
               ) : currentSong ? (
                 <motion.div
                   key={currentSong.id}
-                  className="flex items-center gap-4 p-4"
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 8 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >
-                  <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-md bg-muted sm:w-44">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={currentSong.thumbnail_url}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <p className="flex items-center gap-2 text-xs font-semibold text-primary">
-                      <Waveform active className="h-3" />
-                      {t("playing_badge")}
-                    </p>
-                    <h3
-                      className="line-clamp-3 text-base leading-snug font-bold break-words sm:text-lg"
-                      dangerouslySetInnerHTML={{ __html: currentSong.title }}
-                    />
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Music className="size-3.5 shrink-0" />
-                      {t("youtube_audio")}
-                    </p>
-                  </div>
+                  <RoomDeck spinning>
+                    <div className="guest-track">
+                      <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-md bg-muted sm:w-32">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={currentSong.thumbnail_url}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                        <p className="flex items-center gap-2 text-xs font-semibold text-primary">
+                          <Waveform active className="h-3" />
+                          {t("playing_badge")}
+                        </p>
+                        <h3
+                          className="line-clamp-3 text-base leading-snug font-bold break-words sm:text-lg"
+                          dangerouslySetInnerHTML={{
+                            __html: currentSong.title,
+                          }}
+                        />
+                        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Music className="size-3.5 shrink-0" />
+                          {t("youtube_audio")}
+                        </p>
+                      </div>
+                    </div>
+                  </RoomDeck>
                 </motion.div>
               ) : (
                 <motion.div
                   key="empty"
-                  className="flex flex-col items-center justify-center gap-3 px-6 py-7 text-center"
+
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Vinyl className="size-12" />
-                  <p className="font-medium break-keep text-muted-foreground">
-                    {t("no_song")}
-                  </p>
-                  <SearchDialog
-                    roomId={roomId!}
-                    trigger={
-                      <Button variant="soft" size="sm">
-                        <Plus />
-                        {t("first_to_add")}
-                      </Button>
-                    }
-                  />
+                  <RoomDeck>
+                    <h2>{t("no_song")}</h2>
+                    <SearchDialog
+                      roomId={roomId!}
+                      trigger={
+                        <Button className="mt-4" variant="outline" size="lg">
+                          <Plus />
+                          {t("first_to_add")}
+                        </Button>
+                      }
+                    />
+                  </RoomDeck>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -257,16 +241,13 @@ export default function GuestRoom({
         {/* 다음 대기열 */}
         <motion.section
           aria-labelledby="queue-heading"
-          className="flex flex-1 flex-col"
+          className="room-side"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
         >
-          <div className="mb-3 flex items-center gap-2">
-            <h2
-              id="queue-heading"
-              className="text-sm font-semibold text-muted-foreground"
-            >
+          <div className="track-heading">
+            <h2 id="queue-heading" className="font-bold">
               {t("up_next")}
             </h2>
             <span className="tabular rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
@@ -285,7 +266,7 @@ export default function GuestRoom({
             </Button>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="tracks">
             <AnimatePresence mode="wait" initial={false}>
               {isPlaylistLoading ? (
                 <motion.p
@@ -301,17 +282,13 @@ export default function GuestRoom({
               ) : queue.length === 0 ? (
                 <motion.div
                   key="empty-queue"
-                  className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center"
+
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Waveform bars={7} className="h-6 text-border-strong" />
-                  <p
-                    className="text-sm break-keep text-muted-foreground"
-                    dangerouslySetInnerHTML={{ __html: t.raw("empty_queue") }}
-                  />
+                  <EmptyQueue message={t("empty_queue")} />
                 </motion.div>
               ) : (
                 <motion.ol
@@ -362,21 +339,6 @@ export default function GuestRoom({
           </div>
         </motion.section>
       </main>
-
-      {/* 모바일: 엄지가 닿는 자리의 곡 추가 버튼 */}
-      <div className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 sm:hidden">
-        <SearchDialog
-          roomId={roomId!}
-          trigger={
-            <Button
-              aria-label={addSongLabel}
-              className="size-(--comp-fab-size) rounded-full p-0 shadow-lg [&_svg:not([class*='size-'])]:size-6"
-            >
-              <Plus />
-            </Button>
-          }
-        />
-      </div>
     </div>
   );
 }

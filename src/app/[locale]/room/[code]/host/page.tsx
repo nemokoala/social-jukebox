@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRoomQuery, usePlaylistQuery } from "@/queries";
 import { toast } from "sonner";
 
+import { RoomHeader } from "@/components/RoomHeader";
 import { HostPlayer } from "../../../../../components/host/HostPlayer";
 import { HostSidebar } from "../../../../../components/host/HostSidebar";
 import { PlaylistSong } from "@/types/types";
@@ -218,33 +219,34 @@ export default function HostRoom({
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-y-auto bg-background text-foreground md:flex-row md:overflow-hidden">
-      <HostPlayer
-        code={code}
-        currentSong={currentSong}
-        isPlaying={isPlaying}
-        showAlert={showAlert}
-        setShowAlert={setShowAlert}
-        opts={opts}
-        handleReady={handleReady}
-        handleStateChange={handleStateChange}
-        copyRoomCode={copyRoomCode}
-      />
+    <div className="listening-room">
+      <RoomHeader code={code || ""} roomId={roomId} onCopy={copyRoomCode} />
+      <div className="room-layout">
+        <HostPlayer
+          currentSong={currentSong}
+          isPlaying={isPlaying}
+          showAlert={showAlert}
+          setShowAlert={setShowAlert}
+          opts={opts}
+          handleReady={handleReady}
+          handleStateChange={handleStateChange}
+        />
 
-      <HostSidebar
-        code={code}
-        playlist={playlist}
-        currentSong={currentSong}
-        isPlaying={isPlaying}
-        showShare={showShare}
-        setShowShare={setShowShare}
-        handleReconnect={handleReconnect}
-        isReconnecting={isReconnecting}
-        roomUrl={roomUrl}
-        urlCopied={urlCopied}
-        copyRoomUrl={copyRoomUrl}
-        handlePlaySong={handlePlaySong}
-      />
+        <HostSidebar
+          code={code}
+          playlist={playlist}
+          currentSong={currentSong}
+          isPlaying={isPlaying}
+          showShare={showShare}
+          setShowShare={setShowShare}
+          handleReconnect={handleReconnect}
+          isReconnecting={isReconnecting}
+          roomUrl={roomUrl}
+          urlCopied={urlCopied}
+          copyRoomUrl={copyRoomUrl}
+          handlePlaySong={handlePlaySong}
+        />
+      </div>
     </div>
   );
 }

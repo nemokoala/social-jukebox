@@ -1,22 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+
 import { Input } from "@/components/ui/input";
-import { Loader2, Speaker } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { TutorialModal } from "@/components/TutorialModal";
-import { Vinyl, Wordmark } from "@/components/brand/Vinyl";
-import { Waveform } from "@/components/brand/Waveform";
+import { Wordmark } from "@/components/brand/Vinyl";
+import { VolumeDial } from "@/components/brand/VolumeDial";
+import { Turntable } from "@/components/brand/Turntable";
+import { JukeIcon } from "@/components/brand/Icons";
+import "./studio.css";
 
 export default function Home() {
   const t = useTranslations("Index");
@@ -86,124 +83,190 @@ export default function Home() {
     }
   };
 
+  const player = useRef<HTMLAudioElement>(null);
+  const [volume, setVolume] = useState(65);
+  const needsGain = useRef(false);
+  const fallback = useRef<{ context: AudioContext; node: GainNode } | null>(
+    null,
+  );
+  const [playing, setPlaying] = useState(false);
+  const [audioError, setAudioError] = useState(false);
+
+  useEffect(() => {
+    const audio = player.current;
+    if (!audio) return;
+    audio.volume = 0.5;
+    needsGain.current = audio.volume !== 0.5;
+    const stop = () => {
+      audio.pause();
+      void fallback.current?.context.suspend();
+    };
+    window.addEventListener("pagehide", stop);
+    return () => {
+      window.removeEventListener("pagehide", stop);
+      stop();
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = player.current;
+    if (fallback.current) {
+      const { node, context } = fallback.current;
+      node.gain.setTargetAtTime(volume / 100, context.currentTime, 0.01);
+    } else if (audio) {
+      audio.volume = volume / 100;
+    }
+  }, [volume]);
+
+  const updateVolume = (value: number) => {
+    setVolume(Math.min(100, Math.max(0, Math.round(value))));
+  };
+
+  const toggleJazz = async () => {
+    const audio = player.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    setAudioError(false);
+    if (audio.error) audio.load();
+    try {
+      // Some mobile browsers ignore media element volume. Route through a gain
+      // node only on those devices, inside the user's play gesture.
+      if (needsGain.current && !fallback.current && window.AudioContext) {
+        const context = new AudioContext();
+        const node = context.createGain();
+        node.gain.value = volume / 100;
+        context
+          .createMediaElementSource(audio)
+          .connect(node)
+          .connect(context.destination);
+        fallback.current = { context, node };
+      }
+      await Promise.all([fallback.current?.context.resume(), audio.play()]);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setAudioError(true);
+    }
+  };
+  const busy = isJoining || isCreating;
+
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-(--comp-header-h) w-full max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Wordmark className="text-lg" />
+    <div className="studio">
+      <header>
+        <Wordmark className="text-2xl" />
         <TutorialModal />
       </header>
-
-      <main className="mx-auto grid w-full max-w-5xl flex-1 content-center gap-8 px-4 pt-4 pb-12 sm:px-6 md:grid-cols-[1.15fr_1fr] md:gap-14 md:pb-20">
-        <section className="flex flex-col justify-center gap-5">
-          <p className="flex items-center gap-2.5 text-sm font-semibold text-primary">
-            <Waveform className="h-3.5" />
-            {t("tagline")}
+      <main>
+        <section className="sleeve">
+          <p className="edition">
+            <JukeIcon name="wave" /> SOCIAL JUKEBOX
           </p>
-          {/* eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다. */}
-          <h1 className="text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance break-keep sm:text-6xl">
+          <h1>
             {t("description")}
+            <br /> {t("headline_end")}
+            <span>.</span>
           </h1>
-          {/* 데스크톱 장식: 레코드 한 장과 파형. 동작은 재생 화면에만 둔다. */}
-          <div
-            className="mt-6 hidden items-center gap-6 md:flex"
-            aria-hidden="true"
-          >
-            <Vinyl className="size-(--comp-record-size-lg)" />
-            <Waveform bars={10} className="h-24 gap-1.5 text-border-strong [&>span]:w-2" />
-          </div>
+          <p id="room-code-hint">{t("intro")}</p>
         </section>
-
-        <section className="flex flex-col gap-4" aria-label={t("title")}>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl">{t("join_title")}</CardTitle>
-              <CardDescription>{t("join_description")}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form
-                onSubmit={handleJoinRoom}
-                className="flex flex-col gap-3 sm:flex-row"
-              >
-                <label htmlFor="room-code" className="sr-only">
-                  {t("join_code_label")}
-                </label>
-                <Input
-                  id="room-code"
-                  placeholder={t("join_placeholder")}
-                  // eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다.
-                  className="tabular h-(--comp-control-h-lg) text-center sm:flex-1 font-mono text-xl font-bold tracking-[0.4em] uppercase placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-normal"
-                  maxLength={4}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
-                  enterKeyHint="go"
-                  aria-describedby={
-                    errorText ? "room-code-error room-code-hint" : "room-code-hint"
-                  }
-                  aria-invalid={errorText ? true : undefined}
-                  value={roomCode}
-                  onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                  disabled={isJoining || isCreating}
-                />
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={isJoining || isCreating || roomCode.length !== 4}
-                  className="sm:min-w-28"
-                >
-                  {isJoining && <Loader2 className="animate-spin" />}
-                  {isJoining ? t("join_loading") : t("join_button")}
-                </Button>
-              </form>
-              {errorText && (
-                <p
-                  id="room-code-error"
-                  role="alert"
-                  className="mt-3 rounded-md bg-destructive-soft px-3.5 py-2.5 text-sm font-medium text-destructive"
-                >
-                  {errorText}
-                </p>
+        <div className="demo">
+          <audio
+            ref={player}
+            src="/after-hours.mp3"
+            preload="none"
+            loop
+            onPlaying={() => setPlaying(true)}
+            onPause={() => {
+              setPlaying(false);
+              if (player.current?.paused)
+                void fallback.current?.context.suspend();
+            }}
+            onWaiting={() => setPlaying(false)}
+            onError={() => {
+              setPlaying(false);
+              setAudioError(true);
+            }}
+          />
+          {/* eslint-disable-next-line no-restricted-syntax -- 전원 버튼의 클릭 영역은 볼륨 다이얼을 제외한 턴테이블 전체다. */}
+          <button
+            type="button"
+            className="deck-power"
+            aria-label={t("spin")}
+            aria-pressed={playing}
+            onClick={toggleJazz}
+          >
+            <span className="power-caption">
+              <JukeIcon name="power" />
+              {playing ? t("jazz_on") : t("jazz_off")}
+            </span>
+          </button>
+          <Turntable
+            spinning={playing}
+            dial={<VolumeDial value={volume} onChange={updateVolume} />}
+          />
+          {audioError && (
+            <p role="alert" className="text-center text-sm text-destructive">
+              {t("audio_error")}
+            </p>
+          )}
+        </div>
+        <section className="actions" aria-label={t("title")}>
+          <form onSubmit={handleJoinRoom}>
+            <label htmlFor="room-code">
+              <JukeIcon name="code" />
+              <span className="sr-only">{t("join_code_label")}</span>
+            </label>
+            <Input
+              id="room-code"
+              placeholder={t("code")}
+              maxLength={4}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              enterKeyHint="go"
+              aria-describedby={
+                errorText ? "room-code-error room-code-hint" : "room-code-hint"
+              }
+              aria-invalid={!!errorText}
+              value={roomCode}
+              onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+              disabled={busy}
+            />
+            <Button type="submit" disabled={busy || roomCode.length !== 4}>
+              {isJoining ? t("join_loading") : t("enter")}
+              {isJoining ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <JukeIcon name="enter" />
               )}
-              <p
-                id="room-code-hint"
-                className="mt-2.5 text-xs text-muted-foreground"
-              >
-                {t("join_hint")}
-              </p>
-            </CardContent>
-          </Card>
-
-          <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground">
-            <span className="h-px flex-1 bg-border" />
-            {t("or")}
-            <span className="h-px flex-1 bg-border" />
-          </div>
-
-          <div className="flex flex-col gap-4 rounded-xl border border-dashed border-border-strong p-(--comp-panel-padding) sm:flex-row sm:items-center">
-            <div className="flex min-w-0 flex-1 items-start gap-3">
-              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-soft-foreground">
-                <Speaker className="size-4" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="font-bold">{t("create_title")}</h2>
-                <p className="text-sm text-muted-foreground">
-                  {t("create_description")}
-                </p>
-              </div>
-            </div>
-            <Button
-              variant="outline"
-              onClick={handleCreateRoom}
-              disabled={isCreating || isJoining}
-              className="sm:shrink-0"
-            >
-              {isCreating && <Loader2 className="animate-spin" />}
-              {isCreating ? t("create_loading") : t("create_button")}
             </Button>
-          </div>
-
+          </form>
+          {errorText && (
+            <p
+              id="room-code-error"
+              role="alert"
+              className="mt-2 text-sm text-destructive"
+            >
+              {errorText}
+            </p>
+          )}
+          <div className="divider">{t("or")}</div>
+          <Button variant="outline" onClick={handleCreateRoom} disabled={busy}>
+            {isCreating ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <JukeIcon name="host" />
+            )}
+            {isCreating ? t("create_loading") : t("create_button")}
+          </Button>
         </section>
       </main>
+      <footer aria-hidden="true">
+        <span>SIDE A</span>
+        <i />
+        33 ⅓ RPM <b>STEREO</b>
+      </footer>
     </div>
   );
 }
