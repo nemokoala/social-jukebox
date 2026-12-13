@@ -5,7 +5,7 @@
  *
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.
- * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge·Tabs 규격. 세 서비스가 같은 이름을 쓴다.
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge·Tabs·Toast 규격. 세 서비스가 같은 이름을 쓴다.
  * 4. 호환   --primary 등 shadcn 이름. 앱의 기존 Tailwind 매핑과 컴포넌트를 위해서만 둔다.
  *
  * 다른 토큰을 참조하는 값은 `:root, .dark`에 둔다. 일부 영역에만 `.dark`를 붙여도
@@ -326,6 +326,18 @@
   /* 선택 표시가 준비되기 전(하이드레이션 전) 선택된 탭이 직접 그리는 그림자. 표시 요소의 그림자와 같다. */
   --comp-tabs-selected-shadow: var(--sys-shadow-xs);
   --comp-tabs-content-duration: 0ms;
+
+  --comp-toast-bg: var(--sys-color-popover);
+  --comp-toast-fg: var(--sys-color-foreground);
+  --comp-toast-border: var(--sys-color-border);
+  --comp-toast-radius: var(--sys-radius-tile);
+  /* richColors의 성공·오류 색. Sonner 기본값이다. */
+  --comp-toast-success-bg: hsl(143 85% 96%);
+  --comp-toast-success-fg: hsl(140 100% 27%);
+  --comp-toast-success-border: hsl(145 92% 87%);
+  --comp-toast-error-bg: hsl(359 100% 97%);
+  --comp-toast-error-fg: hsl(360 100% 45%);
+  --comp-toast-error-border: hsl(359 100% 94%);
 }
 @media (min-width: 40rem) {
   :root,
@@ -338,6 +350,12 @@
   --comp-field-bg-focus: var(--sys-color-muted);
   --comp-dialog-scrim: color-mix(in oklch, black 62%, transparent);
   --comp-tabs-indicator-bg: var(--sys-color-accent);
+  --comp-toast-success-bg: hsl(150 100% 6%);
+  --comp-toast-success-fg: hsl(150 86% 65%);
+  --comp-toast-success-border: hsl(147 100% 12%);
+  --comp-toast-error-bg: hsl(358 76% 10%);
+  --comp-toast-error-fg: hsl(358 100% 81%);
+  --comp-toast-error-border: hsl(357 89% 16%);
 }
 @media (min-width: 48rem) {
   :root,
