@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .agent-kit/common/presets/frontend/hooks/check-ui.mjs",
+            "command": "node \"$(git rev-parse --show-toplevel)/.agent-kit/common/presets/frontend/hooks/check-ui.mjs\"",
             "timeout": 60,
             "statusMessage": "UI 규칙 검사 중"
           }

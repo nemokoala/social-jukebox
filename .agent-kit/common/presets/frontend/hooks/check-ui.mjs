@@ -66,7 +66,19 @@ export async function check(root, files) {
   const { ESLint } = await import(
     pathToFileURL(require.resolve("eslint")).href
   );
-  const eslint = new ESLint({ cwd: root });
+  // 프로젝트 설정은 그대로 읽되 이 규칙만 돌린다. 문법만 보는 규칙이라 타입 정보도 읽지 않는다.
+  // 타입 정보를 켜 둔 프로젝트에서는 파일 하나에도 TS 프로그램을 새로 만들어 수 초가 걸린다.
+  const eslint = new ESLint({
+    cwd: root,
+    ruleFilter: ({ ruleId }) => ruleId === RULE,
+    overrideConfig: [
+      {
+        languageOptions: {
+          parserOptions: { project: false, projectService: false },
+        },
+      },
+    ],
+  });
   const violations = [];
   for (const file of files) {
     if (await eslint.isPathIgnored(file)) continue;
