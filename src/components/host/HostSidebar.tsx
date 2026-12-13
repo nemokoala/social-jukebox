@@ -112,6 +112,7 @@ export function HostSidebar({
                   <p className="text-xs font-medium text-muted-foreground">
                     {t("share_code_label")}
                   </p>
+                  {/* eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다. */}
                   <p className="tabular font-mono text-3xl leading-tight font-black tracking-[0.2em] text-primary">
                     {code}
                   </p>
@@ -167,6 +168,7 @@ export function HostSidebar({
                     exit={{ opacity: 0, x: -12 }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
                   >
+                    {/* eslint-disable-next-line no-restricted-syntax -- 대기열 한 줄 전체가 재생 동작이다. Button 모양과 다르다. */}
                     <button
                       type="button"
                       onClick={() => handlePlaySong(song, index)}

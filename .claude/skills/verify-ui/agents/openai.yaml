@@ -1,0 +1,4 @@
+interface:
+  display_name: "화면 검증"
+  short_description: "실제 브라우저에서 레이아웃, 키보드 조작, 오류 복구와 시각 회귀를 확인합니다."
+  default_prompt: "$verify-ui 스킬로 요청한 화면 검증 작업을 진행해 줘."

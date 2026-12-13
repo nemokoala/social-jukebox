@@ -99,6 +99,7 @@ export default function Home() {
             <Waveform className="h-3.5" />
             {t("tagline")}
           </p>
+          {/* eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다. */}
           <h1 className="text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance break-keep sm:text-6xl">
             {t("description")}
           </h1>
@@ -129,6 +130,7 @@ export default function Home() {
                 <Input
                   id="room-code"
                   placeholder={t("join_placeholder")}
+                  // eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다.
                   className="tabular h-(--comp-control-h-lg) text-center sm:flex-1 font-mono text-xl font-bold tracking-[0.4em] uppercase placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-normal"
                   maxLength={4}
                   autoComplete="off"

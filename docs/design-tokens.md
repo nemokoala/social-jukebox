@@ -18,7 +18,9 @@ JukeRoom 은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `jukeroom` 테�
 
 ## 공통 UI 업데이트
 
-Button · Input · Textarea · Card 와 `src/components/ui/appearance.ts`, `src/styles/nemo.css`, `scripts/nemo-ui.mjs` 는 nemo-ui 가 관리한다. 직접 고치지 말고 원본을 바꾼 뒤 가져온다. 나머지 `src/components/ui/*`(dialog, tabs, badge, alert …)는 이 저장소의 파일이다.
+Button · Input · Textarea · Card · Badge · Dialog · Tabs · Toaster(sonner) 와 `src/components/ui/appearance.ts`, `src/styles/nemo.css`, `scripts/nemo-ui.mjs` 는 nemo-ui 가 관리한다(목록은 `nemo-ui.lock.json`). 직접 고치지 말고 원본을 바꾼 뒤 가져온다. 나머지 `src/components/ui/*`(alert, scroll-area, separator, skeleton)는 이 저장소의 파일이다. 사용 예시는 [Nemo UI Storybook](https://storybook.nemokoala.com)에서 본다.
+
+화면 코드의 임의 값·원시 토큰(`--ref-*`)·기본 요소(`button`, `input`, `textarea`) 직접 사용은 `eslint-rules/ui.mjs`가 막는다. 코딩 에이전트 규칙은 `AGENTS.md`에 있고 [agent-kit](https://github.com/nemokoala/agent-kit)의 `npm run kit:update` · `kit:check`로 관리한다.
 
 ```sh
 npm run ui:update -- --from ../../nemo-ui   # 로컬 원본에서 가져오기
