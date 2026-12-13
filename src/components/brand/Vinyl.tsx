@@ -57,7 +57,7 @@ export function Wordmark({ className }: { className?: string }) {
     >
       <Vinyl className="size-[1.4em]" />
       <span>
-        Juke<span className="text-primary">Room</span>
+        JukeRoom
       </span>
     </span>
   );

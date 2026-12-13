@@ -1,12 +1,12 @@
 # JukeRoom 디자인 토큰과 공통 UI
 
-JukeRoom 은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `jukeroom` 테마를 쓴다. 화면은 음악 플레이어처럼 면을 조용하게 두고, 베리 한 색으로 재생·선택·주요 동작만 가리킨다. 라이트는 따뜻한 오프화이트, 다크는 짙은 차콜이며 기기 설정(`prefers-color-scheme`)을 따른다(`next-themes`, `html.dark`).
+JukeRoom 은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `jukeroom` 테마를 쓴다. 화면은 음악 플레이어처럼 면을 조용하게 두고, 오렌지로 재생·선택·주요 동작만 가리킨다. 라이트는 따뜻한 오프화이트에 짙은 오렌지, 다크는 짙은 차콜에 밝은 오렌지를 쓰며 기기 설정(`prefers-color-scheme`)을 따른다(`next-themes`, `html.dark`).
 
 ## 3계층
 
 | 계층 | 접두어 | 예 | 파일 |
 | --- | --- | --- | --- |
-| 원시 | `--ref-*` | `--ref-berry-600`, `--ref-paper-50` | `src/styles/nemo.css` (동기화) |
+| 원시 | `--ref-*` | `--ref-orange-600`, `--ref-paper-50` | `src/styles/nemo.css` (동기화) |
 | 의미 | `--sys-*` | `--sys-color-primary`, `--sys-radius-panel` | `src/styles/nemo.css` (동기화) |
 | 컴포넌트 | `--comp-*` | `--comp-control-h-md`, `--comp-field-radius` | `src/styles/nemo.css` (동기화) |
 | 제품 전용 | `--sys-color-stage` 등 | 플레이어 무대, 레코드, QR, 헤더 높이 | `src/styles/tokens.css` |
@@ -25,9 +25,19 @@ Button · Input · Textarea · Card · Badge · Dialog · Tabs · Toaster(sonner
 ```sh
 npm run ui:update -- --from ../../nemo-ui   # 로컬 원본에서 가져오기
 npm run ui:update                           # 원격 main 의 한 커밋에서 가져오기
-npm run ui:check                            # 네트워크 없이 nemo-ui.lock.json 과 비교 (npm run lint 전에 자동 실행)
+npm run ui:check                            # 잠금 파일 비교 후 공통 토큰과 공통 UI 외형 재정의 검사
+npm run test:ui                             # 규칙의 허용 및 차단 사례 검증
 ```
 
 - 관리 파일을 고쳤거나 잠금 파일에 없는 같은 이름의 파일이 있으면 아무것도 쓰지 않고 멈춘다. 관리 파일과 `nemo-ui.lock.json` 은 함께 커밋한다.
 - 업데이트 뒤 `npx tsc --noEmit`, `npm run lint`, 홈·게스트·호스트 화면의 라이트·다크, 모바일·데스크톱, 키보드 조작을 확인한다.
 - `cn`(`src/lib/utils.ts`)은 클래스 충돌을 맡는다. Radix는 공통 컴포넌트가 `radix-ui` 패키지에서 직접 가져온다.
+
+## 앱의 재정의 검사
+
+`npm run ui:check`는 관리 파일의 해시가 일치하면 `scripts/check-ui-overrides.mjs`로 `src`의 CSS와 JS·TS·JSX·TSX를 검사한다. lint 실행 전, 커밋 전, PR CI에서도 같은 명령을 실행한다.
+
+- 잠금 파일에 등록된 CSS가 정의한 변수는 앱에서 다시 선언할 수 없다. 라이트·다크, 미디어 쿼리, 호환 변수, 인라인 변수 및 리터럴 `setProperty`에도 적용한다. `var(--sys-color-primary)`를 참조하거나 제품에만 있는 `--sys-color-stage`를 정의할 수 있다.
+- 공통 UI의 색상, 테두리, 그림자, 글꼴, 높이와 내부 여백은 제공된 `variant`와 `size`로 선택한다. `<Button className="w-full">` 같은 배치, 콘텐츠와 턴테이블 자체의 디자인은 허용한다.
+- 기본 폼 요소, 공통 슬롯·역할, 공통 컴포넌트에 전달한 클래스·ID에 대한 외형 CSS와 직접 전달한 외형 유틸리티·인라인 스타일을 검사한다. 예를 들어 `.studio button { background: red }`, `[data-slot="dialog-title"] { font-size: 32px }`는 실패한다.
+- 정적 검사이므로 실행 중 조합한 값, 다른 모듈의 래퍼를 통한 스타일 전달과 최종 계산 스타일은 브라우저 검증과 리뷰에서 확인한다. 검사 범위를 바꿀 때는 테스트 사례도 함께 추가한다.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Dialog,
@@ -14,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, Link, Plus } from "lucide-react";
 import { SearchTab } from "@/components/SearchTab";
+import { JukeIcon } from "./brand/Icons";
+import "./analog-dialog.css";
+import "./song-picker.css";
 import { LinkTab } from "@/components/LinkTab";
 
 interface SearchDialogProps {
@@ -37,7 +40,30 @@ export function SearchDialog({ roomId, trigger }: SearchDialogProps) {
     }
   };
 
-  const handleSuccess = () => setOpen(false);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!open || !viewport) return;
+    const fit = () => {
+      panel.current?.style.setProperty(
+        "--visible-height",
+        viewport.height + "px",
+      );
+      panel.current?.style.setProperty(
+        "--visible-top",
+        viewport.offsetTop + "px",
+      );
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+    };
+  }, [open]);
+
+  const handleSuccess = () => handleOpenChange(false);
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -53,10 +79,18 @@ export function SearchDialog({ roomId, trigger }: SearchDialogProps) {
       </DialogTrigger>
 
       {/* 모바일에서는 위쪽에 붙여 키보드가 올라와도 입력칸과 결과가 가려지지 않게 한다. */}
-      <DialogContent className="top-3 flex max-h-[min(85dvh,42rem)] translate-y-0 flex-col sm:top-[50%] sm:max-w-lg sm:translate-y-[-50%]">
-        <DialogHeader className="pr-8 text-left">
+      <DialogContent
+        ref={panel}
+        className="analog-dialog song-picker flex flex-col"
+      >
+        <DialogHeader className="text-left">
+          <div className="dialog-scale" aria-hidden="true">
+            <JukeIcon name="wave" /> SIDE B <i />
+          </div>
           <DialogTitle>{t("dialog_title")}</DialogTitle>
-          <DialogDescription>{t("dialog_description")}</DialogDescription>
+          <DialogDescription className="sr-only">
+            {t("dialog_description")}
+          </DialogDescription>
         </DialogHeader>
 
         <Tabs defaultValue="search" className="flex min-h-0 flex-1 flex-col">
@@ -71,10 +105,7 @@ export function SearchDialog({ roomId, trigger }: SearchDialogProps) {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent
-            value="search"
-            className="mt-3 flex min-h-0 flex-1 flex-col"
-          >
+          <TabsContent value="search" className="flex min-h-0 flex-col">
             <SearchTab
               key={`search-${tabKey}`}
               roomId={roomId}
@@ -82,7 +113,7 @@ export function SearchDialog({ roomId, trigger }: SearchDialogProps) {
             />
           </TabsContent>
 
-          <TabsContent value="link" className="mt-3">
+          <TabsContent value="link" className="min-h-0 overflow-y-auto">
             <LinkTab
               key={`link-${tabKey}`}
               roomId={roomId}

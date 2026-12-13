@@ -1,0 +1,47 @@
+.analog-dialog {
+  --paper: #f6f2e9;
+  --ink: #211f1a;
+  --dim: #686156;
+  --rule: #30251230;
+  --orange: #eb4d19;
+  top: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
+  width: min(560px, calc(100% - 24px));
+  max-width: none;
+  max-height: min(680px, calc(var(--visible-height, 100dvh) - 24px));
+  gap: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dark .analog-dialog {
+  --ink: #fff7eb;
+  --paper: #211f1b;
+  --rule: #fff3;
+  --dim: #cfc7b8;
+  --orange: #ff8758;
+}
+.dialog-scale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 46px;
+  font:
+    700 11px/1 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.13em;
+  color: var(--orange);
+}
+.dialog-scale i {
+  flex: 1;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rule) 0 1px,
+    transparent 1px 6px
+  );
+}
+
+@media (max-width: 639px), (max-height: 540px) {
+  .analog-dialog {
+    gap: 14px;
+  }
+}

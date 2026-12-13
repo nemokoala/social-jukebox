@@ -1,0 +1,107 @@
+.room-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: calc(100dvh - 24px);
+}
+.guide-cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0 20px;
+}
+.guide-cover [data-slot="dialog-description"] {
+  max-width: 32ch;
+  margin-top: 6px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.guide-deck {
+  flex: 0 0 31%;
+}
+.room-guide ol {
+  border-top: 2px solid var(--ink);
+}
+.room-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 19px 0;
+}
+.room-guide li + li {
+  border-top: 1px solid var(--rule);
+}
+.guide-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+.guide-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.65;
+}
+.room-guide h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 770;
+  letter-spacing: -0.025em;
+}
+.room-guide h3 span {
+  font:
+    700 13px/1 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--sys-color-primary);
+}
+.room-guide li p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--dim);
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+@media (max-width: 520px) {
+  .guide-cover {
+    gap: 8px;
+    padding: 12px 0 16px;
+  }
+  .guide-cover [data-slot="dialog-description"] {
+    text-wrap: pretty;
+  }
+  .room-guide li {
+    gap: 11px;
+    padding: 15px 0;
+  }
+  .room-guide h3 {
+    font-size: 16px;
+  }
+  .guide-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .guide-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 360px), (max-height: 490px) {
+  .guide-deck {
+    display: none;
+  }
+  .guide-cover [data-slot="dialog-description"] {
+    max-width: none;
+  }
+  .room-guide li {
+    padding: 12px 0;
+  }
+}

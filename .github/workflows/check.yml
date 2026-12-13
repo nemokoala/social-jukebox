@@ -32,6 +32,7 @@ jobs:
 
       # nemo-ui에서 받은 파일이 원본과 같은지
       - run: npm run ui:check
+      - run: npm run test:ui
 
       # 디자인 토큰·공통 컴포넌트 규칙만 본다. 전체 lint는 기존 오류를 고친 뒤에 넣는다.
       - name: UI rules

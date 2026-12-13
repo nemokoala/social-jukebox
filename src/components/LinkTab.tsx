@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, Link, Plus } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { getYouTubeVideoByUrl, YouTubeVideo } from "@/app/actions/youtube";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -51,7 +51,10 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
 
       if (error) throw error;
 
-      toast.success(t("toast_added"));
+      toast.success(t("toast_added"), {
+        position: "bottom-center",
+        duration: 1800,
+      });
       onSuccess();
     } catch (error) {
       console.error("Error adding video:", error);
@@ -75,6 +78,7 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
             enterKeyHint="go"
             placeholder={t("link_placeholder")}
             aria-describedby="song-link-hint"
+            readOnly={isFetchingLink || isAddingLink}
             value={linkUrl}
             onChange={(e) => {
               setLinkUrl(e.target.value);
@@ -83,12 +87,13 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
           />
           <Button
             type="submit"
+            aria-label={t("link_check")}
             variant="secondary"
-            disabled={isFetchingLink || !linkUrl.trim()}
+            disabled={isAddingLink || isFetchingLink || !linkUrl.trim()}
             className="min-w-16"
           >
             {isFetchingLink ? (
-              <Loader2 className="animate-spin" />
+              <Loader2 className="animate-spin" aria-label={t("link_check")} />
             ) : (
               t("link_check")
             )}
@@ -104,7 +109,7 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
 
       {/* 미리보기 */}
       {linkPreview && (
-        <div className="flex items-center gap-3 rounded-lg border border-border bg-muted p-3">
+        <div className="link-preview flex items-center gap-3">
           <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-sm bg-accent">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -137,12 +142,12 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
       )}
 
       {!linkPreview && !isFetchingLink && (
-        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border py-8 text-muted-foreground">
-          <Link className="size-6 text-subtle-foreground" />
-          <p className="px-4 text-center text-sm break-keep">
-            {t("link_empty")}
-          </p>
-        </div>
+        <p className="picker-empty">
+          <span className="record-sleeve" aria-hidden="true">
+            <i />
+          </span>
+          {t("link_empty")}
+        </p>
       )}
     </div>
   );

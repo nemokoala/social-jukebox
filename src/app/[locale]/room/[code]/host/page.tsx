@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRoomQuery, usePlaylistQuery } from "@/queries";
 import { toast } from "sonner";
 
+import { RoomHeader } from "@/components/RoomHeader";
 import { HostPlayer } from "../../../../../components/host/HostPlayer";
 import { HostSidebar } from "../../../../../components/host/HostSidebar";
 import { PlaylistSong } from "@/types/types";
@@ -20,8 +21,7 @@ export default function HostRoom({
 }) {
   const [code, setCode] = useState<string | null>(null);
   const queryClient = useQueryClient();
-  const [currentSong, setCurrentSong] = useState<PlaylistSong | null>(null);
-  const [playIndex, setPlayIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [showAlert, setShowAlert] = useState(true);
   // 플레이어가 실제로 재생 중인지. 레코드 회전과 파형 움직임에 쓴다(일시정지 중에는 멈춘다).
   const [isPlaying, setIsPlaying] = useState(false);
@@ -44,18 +44,19 @@ export default function HostRoom({
 
   const roomId = roomData?.id;
 
-  // DB의 play_index로 초기 동기화 (최초 1회)
-  const hasInitializedIndex = useRef(false);
-  useEffect(() => {
-    if (roomData?.play_index !== undefined && !hasInitializedIndex.current) {
-      hasInitializedIndex.current = true;
-      setPlayIndex(roomData.play_index);
-    }
-  }, [roomData]);
-
   // 2. 재생 목록 가져오기 (played_at 필터 제거 - 전체 목록 유지)
   const { data: playlist = [], isError: playlistError } =
     usePlaylistQuery(roomId);
+
+  // 직접 선곡하거나 다음 곡으로 넘어가기 전에는 방에 저장된 위치에서 시작한다.
+  const requestedIndex = selectedIndex ?? roomData?.play_index ?? 0;
+  const playIndex =
+    requestedIndex >= 0 && requestedIndex < playlist.length ? requestedIndex : 0;
+  // 목록이 짧아져 첫 곡으로 돌아갔다면 새 곡 추가 시 이전 위치로 뛰지 않게 한다.
+  if (playlist.length > 0 && requestedIndex !== playIndex) {
+    setSelectedIndex(playIndex);
+  }
+  const currentSong = playlist[playIndex] ?? null;
 
   useEffect(() => {
     if (!roomId) return;
@@ -109,8 +110,7 @@ export default function HostRoom({
   const playIndexRef = useRef(0);
   const playlistRef = useRef<PlaylistSong[]>([]);
   // YouTube 플레이어 인스턴스 ref (1곡 반복 재생 시 직접 제어용)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const playerRef = useRef<any>(null);
+  const playerRef = useRef<YouTubeEvent["target"] | null>(null);
 
   useEffect(() => {
     playIndexRef.current = playIndex;
@@ -119,18 +119,6 @@ export default function HostRoom({
   useEffect(() => {
     playlistRef.current = playlist;
   }, [playlist]);
-
-  // 재생 로직 처리: playlist가 업데이트될 때 현재 곡 동기화
-  useEffect(() => {
-    if (playlist.length === 0) {
-      setCurrentSong(null);
-      return;
-    }
-    // playIndex가 범위를 벗어나면 0으로 리셋
-    const safeIndex = playIndex < playlist.length ? playIndex : 0;
-    if (safeIndex !== playIndex) setPlayIndex(0);
-    setCurrentSong(playlist[safeIndex]);
-  }, [playlist]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // YouTube 플레이어 상태 변경 핸들러
   const handleStateChange = (event: YouTubeEvent) => {
@@ -152,8 +140,7 @@ export default function HostRoom({
         playerRef.current?.seekTo(0);
         playerRef.current?.playVideo();
       } else {
-        setPlayIndex(nextIndex);
-        setCurrentSong(currentPlaylist[nextIndex]);
+        setSelectedIndex(nextIndex);
         // DB의 play_index 업데이트 → 게스트 페이지에서 Realtime으로 감지
         if (roomId) {
           supabase
@@ -206,8 +193,7 @@ export default function HostRoom({
   const handlePlaySong = (song: PlaylistSong, index: number) => {
     if (currentSong?.id === song.id) return;
     setIsPlaying(false);
-    setPlayIndex(index);
-    setCurrentSong(song);
+    setSelectedIndex(index);
     if (roomId) {
       supabase
         .from("rooms")
@@ -218,33 +204,34 @@ export default function HostRoom({
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-y-auto bg-background text-foreground md:flex-row md:overflow-hidden">
-      <HostPlayer
-        code={code}
-        currentSong={currentSong}
-        isPlaying={isPlaying}
-        showAlert={showAlert}
-        setShowAlert={setShowAlert}
-        opts={opts}
-        handleReady={handleReady}
-        handleStateChange={handleStateChange}
-        copyRoomCode={copyRoomCode}
-      />
+    <div className="listening-room">
+      <RoomHeader code={code || ""} roomId={roomId} onCopy={copyRoomCode} />
+      <div className="room-layout">
+        <HostPlayer
+          currentSong={currentSong}
+          isPlaying={isPlaying}
+          showAlert={showAlert}
+          setShowAlert={setShowAlert}
+          opts={opts}
+          handleReady={handleReady}
+          handleStateChange={handleStateChange}
+        />
 
-      <HostSidebar
-        code={code}
-        playlist={playlist}
-        currentSong={currentSong}
-        isPlaying={isPlaying}
-        showShare={showShare}
-        setShowShare={setShowShare}
-        handleReconnect={handleReconnect}
-        isReconnecting={isReconnecting}
-        roomUrl={roomUrl}
-        urlCopied={urlCopied}
-        copyRoomUrl={copyRoomUrl}
-        handlePlaySong={handlePlaySong}
-      />
+        <HostSidebar
+          code={code}
+          playlist={playlist}
+          currentSong={currentSong}
+          isPlaying={isPlaying}
+          showShare={showShare}
+          setShowShare={setShowShare}
+          handleReconnect={handleReconnect}
+          isReconnecting={isReconnecting}
+          roomUrl={roomUrl}
+          urlCopied={urlCopied}
+          copyRoomUrl={copyRoomUrl}
+          handlePlaySong={handlePlaySong}
+        />
+      </div>
     </div>
   );
 }

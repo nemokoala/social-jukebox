@@ -4,11 +4,11 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
 import { PlaylistSong } from "../../types/types";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { EmptyQueue } from "@/components/RoomStage";
 import { Button } from "@/components/ui/button";
 import { Waveform } from "@/components/brand/Waveform";
 import { cn } from "@/lib/utils";
-import { RefreshCw, Link2, QrCode, Copy, Check, ListMusic } from "lucide-react";
+import { RefreshCw, Link2, QrCode, Check, ListMusic } from "lucide-react";
 
 interface HostSidebarProps {
   code: string | null;
@@ -46,12 +46,12 @@ export function HostSidebar({
   return (
     <motion.aside
       aria-labelledby="host-queue-heading"
-      className="flex w-full shrink-0 flex-col border-t border-border bg-card md:min-h-0 md:w-(--comp-sidebar-w) md:border-t-0 md:border-l"
+      className="room-side"
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
     >
-      <div className="flex h-(--comp-header-h) shrink-0 items-center gap-2 border-b border-border px-4 md:px-5">
+      <div className="track-heading">
         <ListMusic className="size-4 text-primary" />
         <h2 id="host-queue-heading" className="font-bold">
           {t("up_next")}
@@ -94,65 +94,43 @@ export function HostSidebar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="shrink-0 overflow-hidden border-b border-border bg-muted"
+            className="invite-wrap"
           >
-            <div className="flex items-center gap-4 p-4 md:px-5">
-              <div className="shrink-0 rounded-md bg-qr p-2 text-qr-foreground ring-1 ring-border">
+            <div className="invite">
+              <div className="invite-info">
+                <p>{t("share_code_label")}</p>
+                <strong>{code}</strong>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={copyRoomUrl}
+                  aria-label={t("btn_copy_link")}
+                >
+                  {urlCopied ? <Check /> : <Link2 />}
+                  <span aria-live="polite">
+                    {urlCopied ? tCommon("copied") : t("btn_copy_link")}
+                  </span>
+                </Button>
+              </div>
+              <div className="invite-qr">
                 <QRCodeSVG
                   value={roomUrl}
-                  size={96}
-                  bgColor="transparent"
-                  fgColor="currentColor"
+                  size={108}
+                  bgColor="#ffffff"
+                  fgColor="#191713"
                   level="M"
                   title={t("share_hint")}
                 />
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {t("share_code_label")}
-                  </p>
-                  {/* eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다. */}
-                  <p className="tabular font-mono text-3xl leading-tight font-black tracking-[0.2em] text-primary">
-                    {code}
-                  </p>
-                </div>
-                <div className="flex h-9 min-w-0 items-center gap-1.5 rounded-md border border-border bg-card pr-1 pl-2.5">
-                  <Link2 className="size-3.5 shrink-0 text-subtle-foreground" />
-                  <p className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
-                    {roomUrl}
-                  </p>
-                  <Button
-                    variant="ghost"
-                    size="icon-xs"
-                    onClick={copyRoomUrl}
-                    aria-label={t("btn_copy_link")}
-                    title={t("btn_copy_link")}
-                  >
-                    {urlCopied ? <Check className="text-success" /> : <Copy />}
-                  </Button>
-                  <span className="sr-only" aria-live="polite">
-                    {urlCopied ? tCommon("copied") : ""}
-                  </span>
-                </div>
-              </div>
             </div>
-            <p className="px-4 pb-3 text-xs break-keep text-muted-foreground md:px-5">
-              {t("share_hint")}
-            </p>
+            <p className="invite-hint">{t("share_hint")}</p>
           </motion.section>
         )}
       </AnimatePresence>
 
-      <ScrollArea className="min-h-0 flex-1">
+      <div className="tracks">
         {playlist.length === 0 ? (
-          <div className="m-4 flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-strong px-4 py-10 text-center">
-            <Waveform bars={7} className="h-6 text-border-strong" />
-            <p
-              className="text-sm break-keep text-muted-foreground"
-              dangerouslySetInnerHTML={{ __html: t.raw("queue_empty") }}
-            />
-          </div>
+          <EmptyQueue message={t("queue_empty")} />
         ) : (
           <ol className="space-y-0.5 p-2 md:p-3">
             <AnimatePresence initial={false}>
@@ -187,7 +165,11 @@ export function HostSidebar({
                         )}
                       >
                         {isCurrent ? (
-                          <Waveform active={isPlaying} bars={3} className="h-3.5" />
+                          <Waveform
+                            active={isPlaying}
+                            bars={3}
+                            className="h-3.5"
+                          />
                         ) : (
                           index + 1
                         )}
@@ -221,7 +203,7 @@ export function HostSidebar({
             </AnimatePresence>
           </ol>
         )}
-      </ScrollArea>
+      </div>
     </motion.aside>
   );
 }
