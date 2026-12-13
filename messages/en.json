@@ -13,7 +13,10 @@
     "create_description": "Host a new session and play music on this device.",
     "create_button": "Create New Room",
     "create_loading": "Creating...",
-    "create_error": "Failed to create room. Please try again."
+    "create_error": "Failed to create room. Please try again.",
+    "tagline": "One room, one shared playlist",
+    "join_code_label": "4-letter room code",
+    "join_hint": "Enter the 4-letter code shown on the host screen."
   },
   "HostRoom": {
     "error_room_not_found": "Room not found.",
@@ -33,7 +36,11 @@
     "share_code_label": "Room Code",
     "share_hint": "Scan the QR code or copy the link to share",
     "warning_autoplay_title": "Auto-play Warning",
-    "warning_autoplay_description": "Auto-play may stop if the tab is inactive. Use a separate window for seamless playback."
+    "warning_autoplay_description": "Auto-play may stop if the tab is inactive. Use a separate window for seamless playback.",
+    "btn_copy_code": "Copy room code",
+    "btn_copy_link": "Copy link",
+    "btn_close_alert": "Dismiss notice",
+    "share_title": "Invite friends"
   },
   "TutorialModal": {
     "btn_text": "How to use",
@@ -60,6 +67,34 @@
     "up_next": "Up Next",
     "loading_queue": "Loading queue...",
     "empty_queue": "The queue is empty.<br /> Add a song to keep the music going!",
-    "in_queue": "#{number} in queue"
+    "in_queue": "#{number} in queue",
+    "btn_reconnect": "Reconnect"
+  },
+  "Common": {
+    "home": "Home",
+    "copied": "Copied"
+  },
+  "AddSong": {
+    "default_trigger": "Add a song from YouTube",
+    "dialog_title": "Add a song",
+    "dialog_description": "Search or paste a YouTube link to add it to the queue.",
+    "tab_search": "Search",
+    "tab_link": "Add by link",
+    "search_label": "Search songs",
+    "search_placeholder": "Search for a song or artist",
+    "search_button": "Search",
+    "search_hint": "Search for a song or an artist you want to hear.",
+    "no_results": "No results found.",
+    "add": "Add",
+    "adding": "Adding",
+    "toast_added": "Song added to the playlist!",
+    "toast_failed": "Failed to add the song.",
+    "link_label": "YouTube link",
+    "link_placeholder": "Paste a YouTube URL",
+    "link_check": "Check",
+    "link_supported": "Supports youtube.com/watch, youtu.be and Shorts links.",
+    "link_invalid": "This is not a valid YouTube link or the video is private.",
+    "link_add": "Add to playlist",
+    "link_empty": "Enter a YouTube link and press Check"
   }
 }

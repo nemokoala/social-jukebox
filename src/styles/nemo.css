@@ -1,0 +1,328 @@
+/* JukeRoom 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.
+ *
+ * 음악 플레이어처럼 면은 조용하게 두고 베리 한 색으로 재생·선택·주요 동작을 가리킨다.
+ * 라이트는 따뜻한 오프화이트, 다크는 짙은 차콜. 그라데이션·유리 효과·색 그림자는 쓰지 않는다.
+ *
+ * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
+ * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.
+ * 4. 호환   --primary 등 shadcn 이름. 앱의 기존 Tailwind 매핑과 컴포넌트를 위해서만 둔다.
+ *
+ * 다른 토큰을 참조하는 값은 `:root, .dark`에 둔다. 일부 영역에만 `.dark`를 붙여도
+ * 그 안에서 다크 값으로 다시 계산된다. */
+
+/* ─── 1. 원시 ─────────────────────────────────────────────────────────── */
+:root {
+  --ref-white: oklch(1 0 0);
+  /* Paper · 따뜻한 뉴트럴 (hue 75) */
+  --ref-paper-0: oklch(0.997 0.002 80);
+  --ref-paper-50: oklch(0.982 0.005 80);
+  --ref-paper-100: oklch(0.955 0.007 75);
+  --ref-paper-150: oklch(0.935 0.009 75);
+  --ref-paper-200: oklch(0.9 0.011 75);
+  --ref-paper-300: oklch(0.82 0.014 70);
+  --ref-paper-500: oklch(0.6 0.014 65);
+  --ref-paper-600: oklch(0.47 0.015 60);
+  /* Charcoal · 다크 면과 글자 (hue 60) */
+  --ref-charcoal-300: oklch(0.74 0.01 70);
+  --ref-charcoal-500: oklch(0.58 0.01 65);
+  --ref-charcoal-650: oklch(0.38 0.009 60);
+  --ref-charcoal-700: oklch(0.32 0.009 60);
+  --ref-charcoal-750: oklch(0.29 0.009 60);
+  --ref-charcoal-800: oklch(0.26 0.008 60);
+  --ref-charcoal-850: oklch(0.235 0.008 60);
+  --ref-charcoal-900: oklch(0.205 0.007 60);
+  --ref-charcoal-950: oklch(0.17 0.006 60);
+  --ref-charcoal-ink: oklch(0.21 0.012 60);
+  /* Berry · 단일 포인트 (hue 350) */
+  --ref-berry-50: oklch(0.965 0.022 350);
+  --ref-berry-100: oklch(0.93 0.045 350);
+  --ref-berry-200: oklch(0.86 0.09 350);
+  --ref-berry-300: oklch(0.8 0.13 350);
+  --ref-berry-400: oklch(0.72 0.18 350);
+  --ref-berry-500: oklch(0.6 0.21 350);
+  --ref-berry-600: oklch(0.52 0.21 350);
+  --ref-berry-700: oklch(0.46 0.19 350);
+  --ref-berry-800: oklch(0.4 0.16 350);
+  /* Status */
+  --ref-red-400: oklch(0.7 0.17 25);
+  --ref-red-600: oklch(0.55 0.2 27);
+  --ref-red-700: oklch(0.49 0.18 27);
+  --ref-green-400: oklch(0.76 0.14 160);
+  --ref-green-600: oklch(0.55 0.12 160);
+  --ref-amber-400: oklch(0.82 0.14 80);
+  --ref-amber-600: oklch(0.63 0.14 65);
+  /* Shape · Type · Motion */
+  --ref-font-size-12: 0.75rem;
+  --ref-font-size-14: 0.875rem;
+  --ref-font-size-16: 1rem;
+  --ref-radius-4: 4px;
+  --ref-radius-6: 6px;
+  --ref-radius-10: 10px;
+  --ref-radius-12: 12px;
+  --ref-radius-16: 16px;
+  --ref-radius-full: 9999px;
+  --ref-duration-150: 150ms;
+}
+
+/* ─── 2. 의미 · 라이트 ────────────────────────────────────────────────── */
+:root {
+  --sys-color-background: var(--ref-paper-50);
+  --sys-color-foreground: var(--ref-charcoal-ink);
+  --sys-color-card: var(--ref-paper-0);
+  --sys-color-popover: var(--ref-paper-0);
+  --sys-color-primary: var(--ref-berry-600);
+  --sys-color-primary-foreground: var(--ref-paper-0);
+  --sys-color-primary-hover: var(--ref-berry-700);
+  --sys-color-primary-soft: var(--ref-berry-50);
+  --sys-color-primary-soft-foreground: var(--ref-berry-800);
+  --sys-color-primary-soft-hover: var(--ref-berry-100);
+  --sys-color-secondary: var(--ref-paper-100);
+  --sys-color-muted: var(--ref-paper-100);
+  --sys-color-muted-foreground: var(--ref-paper-600);
+  --sys-color-subtle-foreground: var(--ref-paper-500);
+  --sys-color-accent: var(--ref-paper-150);
+  --sys-color-border: var(--ref-paper-200);
+  --sys-color-border-subtle: var(--ref-paper-150);
+  --sys-color-border-strong: var(--ref-paper-300);
+  --sys-color-ring: var(--ref-berry-500);
+  --sys-color-destructive: var(--ref-red-600);
+  --sys-color-destructive-foreground: var(--ref-paper-0);
+  --sys-color-destructive-hover: var(--ref-red-700);
+  --sys-color-success: var(--ref-green-600);
+  --sys-color-warning: var(--ref-amber-600);
+  /* 사진·앨범 아트 위의 글자. 사진은 테마와 상관없으므로 라이트·다크 모두 흰색이다. */
+  --sys-color-on-media: var(--ref-white);
+
+  --sys-radius-xs: var(--ref-radius-4);
+  --sys-radius-sm: var(--ref-radius-6);
+  --sys-radius-control: var(--ref-radius-full);
+  --sys-radius-tile: var(--ref-radius-10);
+  --sys-radius-panel: var(--ref-radius-16);
+
+  --sys-text-caption: var(--ref-font-size-12);
+  --sys-text-caption-leading: calc(1 / 0.75);
+  --sys-text-label: var(--ref-font-size-14);
+  --sys-text-label-leading: calc(1.25 / 0.875);
+  --sys-text-body: var(--ref-font-size-16);
+  --sys-text-body-leading: 1.5;
+
+  --sys-shadow-xs: 0 1px 2px 0
+    color-mix(in oklch, var(--ref-charcoal-ink) 6%, transparent);
+  --sys-shadow-raised:
+    0 1px 2px color-mix(in oklch, var(--ref-charcoal-ink) 5%, transparent),
+    0 2px 8px -2px color-mix(in oklch, var(--ref-charcoal-ink) 7%, transparent);
+  --sys-shadow-overlay:
+    0 4px 12px color-mix(in oklch, var(--ref-charcoal-ink) 8%, transparent),
+    0 24px 48px -12px
+      color-mix(in oklch, var(--ref-charcoal-ink) 22%, transparent);
+  --sys-shadow-brand: 0 1px 2px 0
+    color-mix(in oklch, var(--ref-berry-800) 18%, transparent);
+
+  --sys-motion-fast: var(--ref-duration-150);
+}
+
+/* ─── 2. 의미 · 다크 ──────────────────────────────────────────────────── */
+.dark {
+  --sys-color-background: var(--ref-charcoal-950);
+  --sys-color-foreground: var(--ref-paper-50);
+  --sys-color-card: var(--ref-charcoal-900);
+  --sys-color-popover: var(--ref-charcoal-850);
+  --sys-color-primary: var(--ref-berry-400);
+  --sys-color-primary-foreground: var(--ref-charcoal-950);
+  --sys-color-primary-hover: var(--ref-berry-300);
+  --sys-color-primary-soft: color-mix(
+    in oklch,
+    var(--ref-berry-400) 16%,
+    transparent
+  );
+  --sys-color-primary-soft-foreground: var(--ref-berry-200);
+  --sys-color-primary-soft-hover: color-mix(
+    in oklch,
+    var(--ref-berry-400) 24%,
+    transparent
+  );
+  --sys-color-secondary: var(--ref-charcoal-800);
+  --sys-color-muted: var(--ref-charcoal-800);
+  --sys-color-muted-foreground: var(--ref-charcoal-300);
+  --sys-color-subtle-foreground: var(--ref-charcoal-500);
+  --sys-color-accent: var(--ref-charcoal-750);
+  --sys-color-border: var(--ref-charcoal-700);
+  --sys-color-border-subtle: var(--ref-charcoal-800);
+  --sys-color-border-strong: var(--ref-charcoal-650);
+  --sys-color-ring: var(--ref-berry-400);
+  --sys-color-destructive: var(--ref-red-400);
+  --sys-color-destructive-foreground: var(--ref-charcoal-950);
+  --sys-color-destructive-hover: var(--ref-red-400);
+  --sys-color-success: var(--ref-green-400);
+  --sys-color-warning: var(--ref-amber-400);
+
+  --sys-shadow-xs: 0 1px 2px 0 color-mix(in oklch, black 30%, transparent);
+  --sys-shadow-raised:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-paper-0) 4%, transparent),
+    0 1px 2px color-mix(in oklch, black 40%, transparent);
+  --sys-shadow-overlay:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-paper-0) 5%, transparent),
+    0 24px 48px -12px color-mix(in oklch, black 60%, transparent);
+  --sys-shadow-brand: 0 1px 2px 0 color-mix(in oklch, black 35%, transparent);
+}
+
+:root,
+.dark {
+  --sys-color-card-foreground: var(--sys-color-foreground);
+  --sys-color-popover-foreground: var(--sys-color-foreground);
+  --sys-color-secondary-foreground: var(--sys-color-foreground);
+  --sys-color-accent-foreground: var(--sys-color-foreground);
+  --sys-color-input: var(--sys-color-border);
+  --sys-color-destructive-soft: color-mix(
+    in oklch,
+    var(--sys-color-destructive) 16%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sys-motion-fast: 0ms;
+  }
+}
+
+/* ─── 3. 컴포넌트 ─────────────────────────────────────────────────────── */
+/* 높이와 크기 이름은 기존 JukeRoom과 같다(버튼 40px, 작은 버튼 36px, 입력 40px). */
+:root,
+.dark {
+  --comp-control-h-xs: 1.5rem;
+  --comp-control-h-sm: 2.25rem;
+  --comp-control-h-md: 2.5rem;
+  --comp-control-h-lg: 3rem;
+  --comp-control-radius: var(--sys-radius-control);
+  --comp-control-radius-xs: var(--sys-radius-control);
+
+  --comp-focus-ring-width: 2px;
+  --comp-focus-ring-color: var(--sys-color-ring);
+  --comp-focus-ring-offset: 2px;
+  --comp-focus-ring-offset-color: var(--sys-color-background);
+
+  --comp-button-font-weight: 600;
+  --comp-button-font-size-xs: var(--sys-text-caption);
+  --comp-button-font-size-sm: var(--sys-text-label);
+  --comp-button-font-size-md: var(--sys-text-label);
+  --comp-button-font-size-lg: var(--sys-text-body);
+  --comp-button-leading-xs: var(--sys-text-caption-leading);
+  --comp-button-leading-sm: var(--sys-text-label-leading);
+  --comp-button-leading-md: var(--sys-text-label-leading);
+  --comp-button-leading-lg: var(--sys-text-body-leading);
+  --comp-button-px-xs: 0.625rem;
+  --comp-button-px-sm: 0.875rem;
+  --comp-button-px-md: 1.125rem;
+  --comp-button-px-lg: 1.5rem;
+  --comp-button-py: 0px;
+  --comp-button-icon-px-xs: 0.5rem;
+  --comp-button-icon-px-sm: 0.75rem;
+  --comp-button-icon-px-md: 0.875rem;
+  --comp-button-icon-px-lg: 1.25rem;
+  --comp-button-square-xs: var(--comp-control-h-xs);
+  --comp-button-square-sm: var(--comp-control-h-sm);
+  --comp-button-square-md: var(--comp-control-h-md);
+  --comp-button-square-lg: var(--comp-control-h-lg);
+  --comp-button-icon-size: 1rem;
+  --comp-button-icon-size-xs: 0.75rem;
+
+  --comp-button-primary-bg: var(--sys-color-primary);
+  --comp-button-primary-bg-hover: var(--sys-color-primary-hover);
+  --comp-button-primary-fg: var(--sys-color-primary-foreground);
+  --comp-button-primary-shadow: var(--sys-shadow-brand);
+  --comp-button-outline-bg: var(--sys-color-card);
+  --comp-button-outline-bg-hover: var(--sys-color-accent);
+  --comp-button-outline-fg: var(--sys-color-foreground);
+  --comp-button-outline-fg-hover: var(--sys-color-foreground);
+  --comp-button-outline-border: var(--sys-color-border);
+  --comp-button-outline-border-hover: var(--sys-color-border-strong);
+  --comp-button-outline-shadow: 0 0 #0000;
+  --comp-button-ghost-fg: var(--sys-color-muted-foreground);
+  --comp-button-ghost-bg-hover: var(--sys-color-accent);
+  --comp-button-ghost-fg-hover: var(--sys-color-foreground);
+  --comp-button-overlay-fg: color-mix(
+    in oklab,
+    var(--sys-color-on-media) 90%,
+    transparent
+  );
+  --comp-button-overlay-fg-hover: var(--sys-color-on-media);
+  --comp-button-overlay-bg-hover: color-mix(
+    in oklab,
+    var(--sys-color-on-media) 10%,
+    transparent
+  );
+
+  --comp-field-h: var(--comp-control-h-md);
+  --comp-field-px: 0.875rem;
+  --comp-field-radius: var(--ref-radius-12);
+  --comp-field-font-size: var(--sys-text-body);
+  --comp-field-leading: var(--sys-text-body-leading);
+  --comp-field-bg: var(--sys-color-card);
+  --comp-field-bg-focus: var(--sys-color-card);
+  --comp-field-border: var(--sys-color-input);
+  --comp-field-border-hover: var(--sys-color-border-strong);
+  --comp-field-border-focus: var(--sys-color-primary);
+  --comp-field-placeholder: var(--sys-color-muted-foreground);
+  --comp-field-shadow: 0 0 #0000;
+  --comp-field-focus-ring-width: 3px;
+  --comp-field-focus-ring-color: var(--sys-color-primary-soft-hover);
+  --comp-field-invalid-ring-color: var(--sys-color-destructive-soft);
+
+  --comp-textarea-py: 0.625rem;
+  --comp-textarea-min-h: 5rem;
+  --comp-textarea-radius: var(--comp-field-radius);
+  --comp-textarea-leading: var(--comp-field-leading);
+
+  --comp-panel-radius: var(--sys-radius-panel);
+  --comp-panel-padding: 1.25rem;
+  --comp-card-gap: 1.25rem;
+  --comp-card-bg: var(--sys-color-card);
+  --comp-card-fg: var(--sys-color-card-foreground);
+  --comp-card-border: var(--sys-color-border-subtle);
+  --comp-card-shadow: var(--sys-shadow-raised);
+  --comp-card-header-gap: 0.375rem;
+  --comp-card-title-font-size: 1.0625rem;
+  --comp-card-title-leading: 1.35;
+  --comp-card-title-weight: 650;
+  --comp-card-title-tracking: -0.01em;
+}
+.dark {
+  --comp-field-bg: var(--sys-color-muted);
+  --comp-field-bg-focus: var(--sys-color-muted);
+}
+@media (min-width: 48rem) {
+  :root,
+  .dark {
+    --comp-field-font-size: var(--sys-text-label);
+    --comp-field-leading: var(--sys-text-label-leading);
+  }
+}
+
+/* ─── 4. 호환 ─────────────────────────────────────────────────────────── */
+/* 앱 globals.css의 Tailwind 매핑과 shadcn 컴포넌트가 쓰는 이름. 값은 위 계층에서만 관리한다. */
+:root,
+.dark {
+  --background: var(--sys-color-background);
+  --foreground: var(--sys-color-foreground);
+  --card: var(--sys-color-card);
+  --card-foreground: var(--sys-color-card-foreground);
+  --popover: var(--sys-color-popover);
+  --popover-foreground: var(--sys-color-popover-foreground);
+  --primary: var(--sys-color-primary);
+  --primary-foreground: var(--sys-color-primary-foreground);
+  --secondary: var(--sys-color-secondary);
+  --secondary-foreground: var(--sys-color-secondary-foreground);
+  --muted: var(--sys-color-muted);
+  --muted-foreground: var(--sys-color-muted-foreground);
+  --accent: var(--sys-color-accent);
+  --accent-foreground: var(--sys-color-accent-foreground);
+  --destructive: var(--sys-color-destructive);
+  --border: var(--sys-color-border);
+  --input: var(--sys-color-input);
+  --ring: var(--sys-color-ring);
+}
+:root {
+  --radius: var(--sys-radius-tile);
+}

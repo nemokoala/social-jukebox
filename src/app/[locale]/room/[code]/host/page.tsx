@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "@/lib/supabase";
-import { YouTubeEvent } from "react-youtube";
+import YouTube, { YouTubeEvent } from "react-youtube";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
@@ -23,6 +23,8 @@ export default function HostRoom({
   const [currentSong, setCurrentSong] = useState<PlaylistSong | null>(null);
   const [playIndex, setPlayIndex] = useState(0);
   const [showAlert, setShowAlert] = useState(true);
+  // 플레이어가 실제로 재생 중인지. 레코드 회전과 파형 움직임에 쓴다(일시정지 중에는 멈춘다).
+  const [isPlaying, setIsPlaying] = useState(false);
   // 구독 재등록 트리거: 증가시키면 useEffect 재실행 → 채널 cleanup + 재구독
   const [subscriptionKey, setSubscriptionKey] = useState(0);
   const [isReconnecting, setIsReconnecting] = useState(false);
@@ -132,6 +134,10 @@ export default function HostRoom({
 
   // YouTube 플레이어 상태 변경 핸들러
   const handleStateChange = (event: YouTubeEvent) => {
+    // 버퍼링은 재생 흐름 안의 잠깐이므로 이전 값을 유지한다.
+    if (event.data === YouTube.PlayerState.PLAYING) setIsPlaying(true);
+    else if (event.data !== YouTube.PlayerState.BUFFERING) setIsPlaying(false);
+
     // 0은 동영상 종료(Ended) 상태를 의미합니다.
     if (event.data === 0) {
       const currentPlaylist = playlistRef.current;
@@ -173,6 +179,8 @@ export default function HostRoom({
 
   const handleReady = (event: YouTubeEvent) => {
     playerRef.current = event.target;
+    // 새 플레이어는 재생 이벤트가 올 때까지 멈춘 상태로 본다.
+    setIsPlaying(false);
     event.target.playVideo();
   };
 
@@ -197,6 +205,7 @@ export default function HostRoom({
 
   const handlePlaySong = (song: PlaylistSong, index: number) => {
     if (currentSong?.id === song.id) return;
+    setIsPlaying(false);
     setPlayIndex(index);
     setCurrentSong(song);
     if (roomId) {
@@ -209,10 +218,11 @@ export default function HostRoom({
   };
 
   return (
-    <div className="flex flex-col md:flex-row w-full bg-background text-foreground h-dvh overflow-y-auto">
+    <div className="flex h-dvh w-full flex-col overflow-y-auto bg-background text-foreground md:flex-row md:overflow-hidden">
       <HostPlayer
         code={code}
         currentSong={currentSong}
+        isPlaying={isPlaying}
         showAlert={showAlert}
         setShowAlert={setShowAlert}
         opts={opts}
@@ -225,6 +235,7 @@ export default function HostRoom({
         code={code}
         playlist={playlist}
         currentSong={currentSong}
+        isPlaying={isPlaying}
         showShare={showShare}
         setShowShare={setShowShare}
         handleReconnect={handleReconnect}

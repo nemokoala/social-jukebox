@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
 import "../globals.css";
@@ -25,6 +25,14 @@ export const metadata: Metadata = {
   description: "친구들과 함께 노래를 듣는 공간",
 };
 
+// 브라우저 UI 색. 메타데이터는 CSS 변수를 읽지 못하므로 background 토큰(paper-50 · charcoal-950)의 근사값을 둔다.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#141210" },
+  ],
+};
+
 export default async function RootLayout({
   children,
   params,
@@ -41,7 +49,7 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body
         className={`${pretendard.variable} ${pretendard.className} ${geistMono.variable} antialiased`}
       >

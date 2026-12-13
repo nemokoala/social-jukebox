@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Loader2 } from "lucide-react";
+import { Search, Loader2, Plus } from "lucide-react";
 import { searchYouTubeVideos, YouTubeVideo } from "@/app/actions/youtube";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -14,6 +15,7 @@ interface SearchTabProps {
 }
 
 export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
+  const t = useTranslations("AddSong");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<YouTubeVideo[]>([]);
   const [isPending, startTransition] = useTransition();
@@ -43,11 +45,11 @@ export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
 
       if (error) throw error;
 
-      toast.success("곡이 플레이리스트에 추가되었습니다!");
+      toast.success(t("toast_added"));
       onSuccess();
     } catch (error) {
       console.error("Error adding video:", error);
-      toast.error("곡 추가에 실패했습니다.");
+      toast.error(t("toast_failed"));
     } finally {
       setIsAddingId(null);
     }
@@ -55,65 +57,95 @@ export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
 
   return (
     <>
-      <form onSubmit={handleSearch} className="flex space-x-2">
+      <form onSubmit={handleSearch} role="search" className="flex gap-2">
+        <label htmlFor="song-search" className="sr-only">
+          {t("search_label")}
+        </label>
         <Input
-          placeholder="음악을 검색하세요..."
+          id="song-search"
+          type="search"
+          enterKeyHint="search"
+          placeholder={t("search_placeholder")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <Button type="submit" disabled={isPending || !query.trim()}>
-          {isPending ? (
-            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-          ) : (
-            <Search className="w-4 h-4 mr-2" />
-          )}
-          검색
+        <Button
+          type="submit"
+          disabled={isPending || !query.trim()}
+        >
+          {isPending ? <Loader2 className="animate-spin" /> : <Search />}
+          {t("search_button")}
         </Button>
       </form>
 
-      <div className="flex-1 overflow-y-auto mt-2 space-y-4">
-        {results.length === 0 && !isPending && query && (
-          <p className="text-center text-sm text-muted-foreground mt-4">
-            검색 결과가 없습니다.
+      <div
+        className="-mx-2 mt-3 min-h-40 flex-1 overflow-y-auto px-2"
+        aria-busy={isPending}
+      >
+        {results.length === 0 && !isPending && (
+          <p className="py-10 text-center text-sm break-keep text-muted-foreground">
+            {query ? t("no_results") : t("search_hint")}
           </p>
         )}
 
-        {results.map((video) => (
-          <div
-            key={video.id}
-            className="flex items-center space-x-4 p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            <div className="relative w-24 h-16 shrink-0 rounded overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={video.thumbnail}
-                alt={video.title}
-                className="object-cover w-full h-full"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p
-                className="text-sm font-medium line-clamp-2"
-                dangerouslySetInnerHTML={{ __html: video.title }}
-              />
-              <p className="text-xs text-muted-foreground truncate">
-                {video.channelTitle}
-              </p>
-            </div>
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() => handleAddVideo(video)}
-              disabled={isAddingId === video.id}
+        {isPending && results.length === 0 && (
+          <ul className="space-y-1" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <li key={i} className="flex items-center gap-3 p-2">
+                <span className="h-12 w-(--comp-thumb-w) shrink-0 animate-pulse rounded-sm bg-muted" />
+                <span className="flex-1 space-y-2">
+                  <span className="block h-3 w-4/5 animate-pulse rounded-xs bg-muted" />
+                  <span className="block h-3 w-1/3 animate-pulse rounded-xs bg-muted" />
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <ul className="space-y-1">
+          {results.map((video) => (
+            <li
+              key={video.id}
+              className="flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-accent"
             >
-              {isAddingId === video.id ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                "추가"
-              )}
-            </Button>
-          </div>
-        ))}
+              <div className="relative h-12 w-(--comp-thumb-w) shrink-0 overflow-hidden rounded-sm bg-muted">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={video.thumbnail}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p
+                  className="line-clamp-2 text-sm leading-snug font-medium break-words"
+                  dangerouslySetInnerHTML={{ __html: video.title }}
+                />
+                <p className="truncate text-xs text-muted-foreground">
+                  {video.channelTitle}
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="soft"
+                onClick={() => handleAddVideo(video)}
+                disabled={isAddingId === video.id}
+              >
+                {isAddingId === video.id ? (
+                  <>
+                    <Loader2 className="animate-spin" />
+                    <span className="sr-only">{t("adding")}</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus />
+                    {t("add")}
+                  </>
+                )}
+              </Button>
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );

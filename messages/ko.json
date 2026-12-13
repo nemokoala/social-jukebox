@@ -13,7 +13,10 @@
     "create_description": "새로운 세션을 호스팅하고 이 기기에서 음악을 재생하세요.",
     "create_button": "새로운 방 만들기",
     "create_loading": "만드는 중...",
-    "create_error": "방을 만드는데 실패했습니다. 다시 시도해주세요."
+    "create_error": "방을 만드는데 실패했습니다. 다시 시도해주세요.",
+    "tagline": "같은 공간, 하나의 플레이리스트",
+    "join_code_label": "방 코드 4자리",
+    "join_hint": "호스트 화면에 보이는 4자리 코드를 입력하세요."
   },
   "HostRoom": {
     "error_room_not_found": "방을 찾을 수 없습니다.",
@@ -33,7 +36,11 @@
     "share_code_label": "방 코드",
     "share_hint": "QR코드를 스캔하거나 링크를 복사해 공유하세요",
     "warning_autoplay_title": "자동 재생 알림",
-    "warning_autoplay_description": "탭을 이동하면 자동 재생이 끊길 수 있습니다. 별도 창으로 분리해서 사용하는 것을 권장합니다."
+    "warning_autoplay_description": "탭을 이동하면 자동 재생이 끊길 수 있습니다. 별도 창으로 분리해서 사용하는 것을 권장합니다.",
+    "btn_copy_code": "방 코드 복사",
+    "btn_copy_link": "링크 복사",
+    "btn_close_alert": "알림 닫기",
+    "share_title": "친구 초대"
   },
   "TutorialModal": {
     "btn_text": "이용 방법 안내",
@@ -60,6 +67,34 @@
     "up_next": "다음 대기열",
     "loading_queue": "대기열을 불러오는 중...",
     "empty_queue": "대기열이 비어 있습니다.<br /> 노래를 추가해 음악을 이어가세요!",
-    "in_queue": "대기열 {number}번째"
+    "in_queue": "대기열 {number}번째",
+    "btn_reconnect": "연결 재시도"
+  },
+  "Common": {
+    "home": "홈으로",
+    "copied": "복사됨"
+  },
+  "AddSong": {
+    "default_trigger": "YouTube에서 곡 추가",
+    "dialog_title": "곡 추가",
+    "dialog_description": "검색하거나 YouTube 링크를 붙여넣어 대기열에 추가하세요.",
+    "tab_search": "검색",
+    "tab_link": "링크로 추가",
+    "search_label": "곡 검색",
+    "search_placeholder": "곡명이나 아티스트를 검색하세요",
+    "search_button": "검색",
+    "search_hint": "듣고 싶은 곡이나 아티스트를 검색해 보세요.",
+    "no_results": "검색 결과가 없습니다.",
+    "add": "추가",
+    "adding": "추가하는 중",
+    "toast_added": "곡이 플레이리스트에 추가되었습니다!",
+    "toast_failed": "곡 추가에 실패했습니다.",
+    "link_label": "YouTube 링크",
+    "link_placeholder": "YouTube URL을 붙여넣으세요",
+    "link_check": "확인",
+    "link_supported": "youtube.com/watch, youtu.be, Shorts 링크를 지원합니다.",
+    "link_invalid": "유효한 YouTube 링크가 아니거나 비공개 영상입니다.",
+    "link_add": "플레이리스트에 추가",
+    "link_empty": "YouTube 링크를 입력하고 확인을 누르세요"
   }
 }
