@@ -22,7 +22,8 @@ const ARBITRARY_COLOR = `\\b${UTILITY}-\\[(?:#|rgba?\\(|hsla?\\(|oklch\\(|oklab\
 
 // 원시 토큰은 유틸리티로 노출하지 않지만 `bg-(--palette-…)`나 `bg-[var(--palette-…)]`로는
 // 여전히 닿을 수 있다. 컴포넌트 코드의 문자열에 원시 토큰 이름이 나오면 막는다.
-const PRIMITIVE_TOKEN = "--palette-";
+// `--ref-`는 ref → sys → comp 세 단계로 나눈 토큰 체계의 원시 단계다.
+const PRIMITIVE_TOKEN = "--(?:palette|ref)-";
 
 // text-*는 색상도 표현한다. 길이와 계산식, 행간 축약형(text-sm/[...])만 잡는다.
 // esquery의 정규식 구분자와 겹치는 슬래시는 문자 코드로 쓴다.
@@ -46,7 +47,7 @@ export function createDesignTokenRestrictions({
     ],
     [
       PRIMITIVE_TOKEN,
-      `원시 토큰(--palette-*)은 컴포넌트에서 직접 쓰지 않는다. ${tokenFile}의 의미 토큰을 쓴다.`,
+      `원시 토큰(--palette-*, --ref-*)은 컴포넌트에서 직접 쓰지 않는다. ${tokenFile}의 의미 토큰을 쓴다.`,
     ],
     [
       TYPOGRAPHY.source,

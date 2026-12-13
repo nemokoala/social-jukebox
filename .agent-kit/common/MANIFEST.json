@@ -1,10 +1,10 @@
 {
   "files": {
-    ".agent-kit/common/VERSION": "a86f44597163a873d3dfb762fa57e1c7b7df40701a6219da3cf9ad1ff701d626",
+    ".agent-kit/common/VERSION": "e4e19426eb5b008be9381bb09db5e1741f9870d27f6868ecac4e660dddac58e2",
     ".agent-kit/common/files.mjs": "837afad3ab0794c6e5ac7e5e7fa216c33f6812bccaaaac9a30a7564eab2996b7",
     ".agent-kit/common/kit.mjs": "09b17941ed710e01521c79b65ecdae2ce514f9ba3682ae505011c268e4f969af",
     ".agent-kit/common/presets/frontend/eslint/component-usage.mjs": "d557e9a6d153b30160aa2b5cd50d7f97ba374d0ad35707d22954710e41cb1917",
-    ".agent-kit/common/presets/frontend/eslint/design-tokens.mjs": "b731ddd00d609fc79faac29ac7b0a514fc7a69edd1702a8d1fb3f8cb3fb610fb",
+    ".agent-kit/common/presets/frontend/eslint/design-tokens.mjs": "889dea744c5b610d9302440dd22f3ae44fe43a698dd38c75548619b9d32a186a",
     ".agent-kit/common/presets/frontend/hooks/check-ui.mjs": "e9c9c4d465256157c76945071d36bcb1e90c05bdcd80fe120aa9ecfb69b60489",
     ".agent-kit/common/presets/frontend/rules/01-architecture.md": "61f62ab520d27a32b584d8f799b577a4e0d666f8406844b0d7bb8b399e0c94e5",
     ".agent-kit/common/presets/frontend/rules/02-components.md": "68b8f8eab5c4e055949f79b39846e05f42a88a440de49e83c1fda6d8f50ca32c",
