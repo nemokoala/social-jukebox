@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import type { VariantProps } from "class-variance-authority";
-import { Slot } from "@/lib/ui-slot";
+import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { buttonVariants, useAppearance } from "./appearance";
 
@@ -13,7 +13,7 @@ function Button({
   asChild = false,
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot : "button";
+  const Comp = asChild ? Slot.Root : "button";
   const styles = useAppearance();
   return (
     <Comp
