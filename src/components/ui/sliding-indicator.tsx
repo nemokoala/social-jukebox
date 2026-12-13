@@ -52,9 +52,32 @@ export function useSlidingIndicator(activeSelector: string) {
         }
       };
 
+      // 컨테이너 크기는 그대로인데 항목 너비만 바뀌는 경우(글자 너비를 따르는 탭에서 웹폰트가
+      // 늦게 들어올 때)가 있어 항목도 하나씩 지켜본다. 알약 자신은 뺀다.
+      const resizeObserver = new ResizeObserver(place);
+      const watchSizes = () => {
+        resizeObserver.disconnect();
+        resizeObserver.observe(container);
+        for (const item of container.children) {
+          if (item !== indicator) resizeObserver.observe(item);
+        }
+      };
+
       place();
+      watchSizes();
       // 선택 변경·비활성 변경·항목 추가/제거(프로필의 "생성 요청" 탭)를 따라간다.
-      const mutationObserver = new MutationObserver(place);
+      const mutationObserver = new MutationObserver((records) => {
+        place();
+        // 지켜보는 것은 직계 자식뿐이라 항목 안쪽 변화에는 다시 붙이지 않는다.
+        if (
+          records.some(
+            (record) =>
+              record.type === "childList" && record.target === container,
+          )
+        ) {
+          watchSizes();
+        }
+      });
       mutationObserver.observe(container, {
         subtree: true,
         childList: true,
@@ -66,9 +89,6 @@ export function useSlidingIndicator(activeSelector: string) {
           "data-disabled",
         ],
       });
-      // 창 크기·글꼴 로딩으로 항목 너비가 바뀌는 경우
-      const resizeObserver = new ResizeObserver(place);
-      resizeObserver.observe(container);
 
       return () => {
         mutationObserver.disconnect();
