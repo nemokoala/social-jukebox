@@ -1,0 +1,16 @@
+{
+  "ui-check": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agent-kit/common/presets/frontend/hooks/check-ui.mjs",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
