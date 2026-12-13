@@ -1,7 +1,7 @@
 {
   "theme": "jukeroom",
   "version": 2,
-  "source": "e3e0c94b1a10cbf069390be3724616f8299a7e52",
+  "source": "e533c861c495f9f0af4040576b61d174f9f6cda0",
   "files": {
     "src/components/ui/button.tsx": "c722bc95bcb215c06b626a8cb26f5de6ae8425a822f7143d06412aa624d107fa",
     "src/components/ui/input.tsx": "c0e6f68b8875ff42ba59ac6d07655f136ccd5d388ef3731d78207e1bb9c3f7b2",
@@ -10,10 +10,11 @@
     "src/components/ui/badge.tsx": "188afe3109a97f277d0f390d3400bf2f242b444b2d349180720a06de40f4451f",
     "src/components/ui/dialog.tsx": "829b96a0fec024dd48e2c72a228b4f02aeeca8696169543899a25e2422bcc3f3",
     "src/components/ui/sliding-indicator.tsx": "9ea1f221559ffb2c55339b0030083383568bdaa20a6a0bbbfa2b9b4ade063751",
+    "src/components/ui/sonner.tsx": "133158088c53c465635ac53aca80892c71175d1e028608db3bb9640362ee3ce0",
     "src/components/ui/tabs.tsx": "f870b5b8a46aa1474a664d839e0e8ec244a32828061945edca1e724aaf1768f3",
     "src/components/ui/appearance.ts": "d60dbfc0fe0bb16f14f891a78ea9d62c18b153c8aa633554f52ceee4ec001006",
     "src/components/ui/appearance-base.ts": "126bbe3f01c167f131a2145e1cf00b97a0699809846d7087f5127d9afe84dc41",
-    "src/styles/nemo.css": "8f17dc4f445bab73514b1eb614fc1a57fdb315624d47f2ac9cd24bee2d9e793b",
+    "src/styles/nemo.css": "676e313a6e5dc9d3b7f663273ad1c14daea52f02de20e0c3f1f685c160ba7dfa",
     "scripts/nemo-ui.mjs": "4cdc92170617a6762ea1de80003228771c28efa50ad8cda5a700785a99ae60a6"
   }
 }
