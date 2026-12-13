@@ -12,11 +12,13 @@
 | 바꾸려는 것 | 고치는 곳 |
 | --- | --- |
 | 페이지 배치, 제품 컴포넌트, 문구 | 이 저장소 |
-| 제품 전용 토큰 | 이 저장소의 `src/styles/tokens.css` |
-| 테마 값(색·모서리·그림자·글꼴, `--ref-*`·`--sys-*`·`--comp-*`) | nemo-ui `src/themes/jukeroom/tokens.css` |
+| `src/styles/tokens.css`에 정의된 토큰(제품 전용) | 이 저장소의 `src/styles/tokens.css` |
+| `src/styles/nemo.css`에 정의된 토큰(테마의 색·모서리·그림자·글꼴) | nemo-ui `src/themes/jukeroom/tokens.css` |
 | 공통 컴포넌트에 테마별로 붙는 클래스 | nemo-ui `src/themes/jukeroom/appearance.ts` |
-| 공통 컴포넌트의 구조·props, 새 공통 컴포넌트 | nemo-ui `src/components/ui`와 `stories` (세 앱에 함께 반영) |
+| 공통 컴포넌트의 구조·props, 새 공통 컴포넌트 | nemo-ui `src/components/ui`와 `stories` |
 
+- 토큰은 접두사(`--ref-*`·`--sys-*`·`--comp-*`)가 아니라 정의된 파일로 구분한다. 같은 접두사가 두 곳에 다 있다.
+- 공통 컴포넌트를 고치면 nemo-ui `nemo-ui.json`에 그 파일이 등록된 앱에 함께 반영된다. 새 공통 컴포넌트는 `nemo-ui.json`의 `jukeroom` 목록에 등록해야 `ui:update`가 받아 온다.
 - nemo-ui에서 `src/themes/jukeroom`만 고치면 다른 앱의 화면은 바뀌지 않는다.
 - nemo-ui에서 고칠 변경을 제품 토큰이나 화면별 클래스로 덮어써 우회하지 않는다. nemo-ui 저장소를 열 수 없으면 필요한 변경(파일, 토큰 이름, 값)을 정리해 알리고 이 저장소에서 할 수 있는 부분만 한다.
 - 순서는 nemo-ui 수정·머지 → `npm run ui:update` → 이 저장소의 화면 수정이다.

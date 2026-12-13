@@ -53,7 +53,7 @@
     ".claude/skills/verify-ui/agents/openai.yaml": "2de539cad514cf939b94367ce8c1116896da3de303164a50f0b45e02c40b975d"
   },
   "blocks": {
-    "AGENTS.md": "1a4157fafd71a5c9dbc5fdb50b2801c04ea803a5167ff4ec589d5a43e542c50b",
+    "AGENTS.md": "19225b2392f8f454d352cbfed5466ca8da4974c35c58eef0f8cdd4e9414c14e3",
     "CLAUDE.md": "4516ff4b982ae908a4f0c2c0628040248550cbaafadebe0b70e65d4d33ca87f5",
     "GEMINI.md": "4516ff4b982ae908a4f0c2c0628040248550cbaafadebe0b70e65d4d33ca87f5"
   }
