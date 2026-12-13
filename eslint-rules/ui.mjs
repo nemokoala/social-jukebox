@@ -5,14 +5,8 @@ import { createDesignTokenRestrictions } from "../.agent-kit/common/presets/fron
 // 기준은 docs/design-tokens.md에 있다.
 const tokenFile = "src/styles/tokens.css";
 
-// 공통 규칙은 원시 토큰 접두사로 `--palette-`만 막는다. nemo-ui 테마의 원시 토큰은 `--ref-*`라서
-// 컴포넌트가 `bg-(--ref-…)`로 의미 토큰(`--sys-*`)을 건너뛰지 못하게 여기서 더 막는다.
-const referenceMessage = `원시 토큰(--ref-*)은 컴포넌트에서 직접 쓰지 않는다. ${tokenFile}의 의미 토큰을 쓴다.`;
-const designTokens = [
-  ...createDesignTokenRestrictions({ tokenFile }),
-  { selector: "Literal[value=/--ref-/]", message: referenceMessage },
-  { selector: "TemplateElement[value.raw=/--ref-/]", message: referenceMessage },
-];
+// 원시 토큰(`--ref-*`) 직접 참조도 공통 규칙이 막는다.
+const designTokens = createDesignTokenRestrictions({ tokenFile });
 
 const components = createComponentRestrictions({
   button: "Button",
