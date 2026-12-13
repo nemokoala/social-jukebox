@@ -5,7 +5,7 @@
  *
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.
- * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge 규격. 세 서비스가 같은 이름을 쓴다.
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge·Tabs 규격. 세 서비스가 같은 이름을 쓴다.
  * 4. 호환   --primary 등 shadcn 이름. 앱의 기존 Tailwind 매핑과 컴포넌트를 위해서만 둔다.
  *
  * 다른 토큰을 참조하는 값은 `:root, .dark`에 둔다. 일부 영역에만 `.dark`를 붙여도
@@ -313,6 +313,19 @@
   --comp-badge-destructive-bg: var(--sys-color-destructive);
   --comp-badge-destructive-bg-hover: var(--sys-color-destructive-hover);
   --comp-badge-destructive-fg: var(--sys-color-destructive-foreground);
+
+  --comp-tabs-radius: calc(infinity * 1px);
+  --comp-tabs-gap: 0rem;
+  --comp-tabs-trigger-fg: var(--sys-color-muted-foreground);
+  --comp-tabs-trigger-font-weight: 600;
+  --comp-tabs-disabled-opacity: 0.5;
+  --comp-tabs-indicator-radius: calc(infinity * 1px);
+  --comp-tabs-indicator-bg: var(--sys-color-card);
+  --comp-tabs-indicator-duration: 300ms;
+  --comp-tabs-indicator-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* 선택 표시가 준비되기 전(하이드레이션 전) 선택된 탭이 직접 그리는 그림자. 표시 요소의 그림자와 같다. */
+  --comp-tabs-selected-shadow: var(--sys-shadow-xs);
+  --comp-tabs-content-duration: 0ms;
 }
 @media (min-width: 40rem) {
   :root,
@@ -324,6 +337,7 @@
   --comp-field-bg: var(--sys-color-muted);
   --comp-field-bg-focus: var(--sys-color-muted);
   --comp-dialog-scrim: color-mix(in oklch, black 62%, transparent);
+  --comp-tabs-indicator-bg: var(--sys-color-accent);
 }
 @media (min-width: 48rem) {
   :root,

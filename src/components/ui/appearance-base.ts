@@ -1,4 +1,4 @@
-// 세 테마가 함께 쓰는 Button·Input·Textarea·Card 스타일. 앱에도 같은 파일로 들어간다.
+// 세 테마가 함께 쓰는 Button·Input·Textarea·Card·Dialog·Badge·Tabs 스타일. 앱에도 같은 파일로 들어간다.
 // 크기·모서리·글자·색은 styles/nemo.css의 --comp-*·--sys-* 값을 읽는다. 앱의 Tailwind 매핑에
 // 기대지 않도록 색 이름(bg-primary 등)은 쓰지 않는다. 서비스 고유 표현은 각 테마의
 // appearance.ts가 여기에 클래스를 덧붙여 만든다. 여기서는 클래스를 빼거나 서비스로 분기하지 않는다.
@@ -197,3 +197,49 @@ export function badgeStyles(extra: {
 // 테두리 자리와 포커스·오류 링을 가진 배지 (ImageGen·JukeRoom)
 export const badgeBordered =
   "border focus-visible:border-(--sys-color-ring) focus-visible:ring-[3px] focus-visible:ring-(--sys-color-ring)/50 aria-invalid:border-(--sys-color-destructive) aria-invalid:ring-(--sys-color-destructive)/20 dark:aria-invalid:ring-(--sys-color-destructive)/40 transition-[color,box-shadow]";
+
+// Tabs: 목록 모양은 variant가 정하고, 선택 표시(알약·밑줄)는 sliding-indicator가 한 요소로 그린다.
+const tabsList = "group/segment group/tabs-list relative items-center";
+
+const tabsListVariant = {
+  // 바닥이 꺼진 트랙 위에 선택된 칸만 떠오른다.
+  default:
+    "gap-(--comp-tabs-gap) rounded-(--comp-tabs-radius) bg-(--sys-color-muted) p-1",
+  // 밑줄형. 2단계 선택에 쓴다.
+  line: "gap-5 border-b border-(--sys-color-border-subtle)",
+};
+
+export function tabsListStyles(extra: {
+  base?: string;
+  variant?: Partial<Record<keyof typeof tabsListVariant, string>>;
+}) {
+  return cva([tabsList, extra.base], {
+    variants: { variant: extend(tabsListVariant, extra.variant) },
+    defaultVariants: { variant: "default" },
+  });
+}
+
+// 내용 너비만 차지하는 목록(ImageGen·JukeRoom)
+export const tabsInline =
+  "inline-flex w-fit justify-center text-(--sys-color-muted-foreground)";
+
+export const tabs = {
+  Tabs: "flex flex-col gap-2",
+  TabsTrigger: [
+    // relative: 절대 위치인 선택 표시보다 위에 글자가 그려지게 한다.
+    "relative inline-flex flex-1 items-center justify-center rounded-(--comp-tabs-indicator-radius) text-(length:--sys-text-label) leading-(--sys-text-label-leading) font-(--comp-tabs-trigger-font-weight) whitespace-nowrap text-(--comp-tabs-trigger-fg) outline-none",
+    "hover:text-(--sys-color-foreground) disabled:pointer-events-none disabled:opacity-(--comp-tabs-disabled-opacity) data-[state=active]:text-(--sys-color-foreground)",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    // 선택 표시가 준비되기 전(하이드레이션 전)에만 트리거가 직접 그린다.
+    "data-[state=active]:bg-(--comp-tabs-indicator-bg) data-[state=active]:shadow-(--comp-tabs-selected-shadow) group-data-[indicator]/segment:data-[state=active]:bg-transparent group-data-[indicator]/segment:data-[state=active]:shadow-none",
+    "group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:pb-2.5 group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent group-data-[variant=line]/tabs-list:data-[state=active]:shadow-none",
+    "group-data-[variant=line]/tabs-list:data-[state=active]:after:absolute group-data-[variant=line]/tabs-list:data-[state=active]:after:inset-x-0 group-data-[variant=line]/tabs-list:data-[state=active]:after:-bottom-px group-data-[variant=line]/tabs-list:data-[state=active]:after:h-0.5 group-data-[variant=line]/tabs-list:data-[state=active]:after:rounded-full group-data-[variant=line]/tabs-list:data-[state=active]:after:bg-(--sys-color-primary) group-data-[indicator]/segment:after:hidden",
+  ].join(" "),
+  // SlidingIndicator의 기본 모양 위에 덧씌운다. 밑줄형은 상자를 비우고 아래 선만 남긴다.
+  TabsIndicator: [
+    "rounded-(--comp-tabs-indicator-radius) bg-(--comp-tabs-indicator-bg) ease-(--comp-tabs-indicator-ease) data-[disabled]:opacity-(--comp-tabs-disabled-opacity) motion-safe:group-data-[indicator]/segment:duration-(--comp-tabs-indicator-duration)",
+    "group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:shadow-none group-data-[variant=line]/tabs-list:ring-0",
+    "group-data-[variant=line]/tabs-list:after:absolute group-data-[variant=line]/tabs-list:after:inset-x-0 group-data-[variant=line]/tabs-list:after:-bottom-px group-data-[variant=line]/tabs-list:after:h-0.5 group-data-[variant=line]/tabs-list:after:rounded-full group-data-[variant=line]/tabs-list:after:bg-(--sys-color-primary)",
+  ].join(" "),
+  TabsContent: "flex-1 outline-none",
+};
