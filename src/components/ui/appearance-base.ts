@@ -139,3 +139,61 @@ export const cardSections = {
     "@container/card-header grid-rows-[auto_auto] has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-(--comp-panel-padding)",
   CardFooter: "[.border-t]:pt-(--comp-panel-padding)",
 };
+
+// ─── Dialog ─────────────────────────────────────────────────────────────
+const dialogMotion =
+  "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0";
+
+export const dialog = {
+  DialogOverlay: [dialogMotion, "fixed inset-0 z-50 bg-(--comp-dialog-scrim)"],
+  DialogContent: [
+    dialogMotion,
+    "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-(--comp-dialog-duration)",
+    "fixed top-[50%] left-[50%] z-50 grid translate-x-[-50%] translate-y-[-50%] gap-4",
+    "rounded-(--comp-dialog-radius) border border-(--sys-color-border) bg-(--comp-dialog-bg) p-(--comp-dialog-padding) text-(--comp-dialog-fg) shadow-(--sys-shadow-overlay)",
+  ],
+  // 오른쪽 위 닫기 버튼. 위치·크기·hover는 테마가 정한다.
+  DialogClose:
+    "absolute disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  DialogHeader: "flex flex-col gap-2 text-center sm:text-left",
+  DialogFooter: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+  DialogTitle:
+    "text-(length:--comp-dialog-title-font-size) leading-(--comp-dialog-title-leading) font-(--comp-dialog-title-weight) tracking-(--comp-dialog-title-tracking)",
+  DialogDescription:
+    "text-(length:--sys-text-label) leading-(--sys-text-label-leading) text-(--sys-color-muted-foreground)",
+};
+
+// 화면 폭에 맞추고 넓은 화면에서만 최대 폭을 두는 대화상자 (NemoDrop·JukeRoom)
+export const dialogFluid =
+  "w-full max-w-[calc(100%-2rem)] outline-none sm:max-w-lg";
+
+// ─── Badge ──────────────────────────────────────────────────────────────
+const badge =
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-(--comp-badge-radius) px-(--comp-badge-px) py-(--comp-badge-py) text-(length:--sys-text-caption) leading-(--sys-text-caption-leading) font-(--comp-badge-font-weight) [&>svg]:pointer-events-none [&>svg]:size-3";
+
+// [a&]: 링크로 쓰일 때만 hover 색을 바꾼다.
+const badgeVariant = {
+  default:
+    "bg-(--comp-badge-primary-bg) text-(--comp-badge-primary-fg) [a&]:hover:bg-(--comp-badge-primary-bg-hover)",
+  secondary:
+    "bg-(--sys-color-secondary) text-(--sys-color-secondary-foreground)",
+  destructive:
+    "bg-(--comp-badge-destructive-bg) text-(--comp-badge-destructive-fg) [a&]:hover:bg-(--comp-badge-destructive-bg-hover)",
+  // 테두리만 있는 배지. 테두리 표현(border·ring)과 글자색은 테마가 정한다.
+  outline: "",
+  neutral: "bg-(--sys-color-muted) text-(--sys-color-muted-foreground)",
+};
+
+export function badgeStyles(extra: {
+  base?: string;
+  variant?: Partial<Record<keyof typeof badgeVariant, string>>;
+}) {
+  return cva([badge, extra.base], {
+    variants: { variant: extend(badgeVariant, extra.variant) },
+    defaultVariants: { variant: "default" },
+  });
+}
+
+// 테두리 자리와 포커스·오류 링을 가진 배지 (ImageGen·JukeRoom)
+export const badgeBordered =
+  "border focus-visible:border-(--sys-color-ring) focus-visible:ring-[3px] focus-visible:ring-(--sys-color-ring)/50 aria-invalid:border-(--sys-color-destructive) aria-invalid:ring-(--sys-color-destructive)/20 dark:aria-invalid:ring-(--sys-color-destructive)/40 transition-[color,box-shadow]";
