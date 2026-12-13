@@ -209,7 +209,7 @@ export function checkOverrides(files, managed) {
   return issues;
 }
 
-if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const lock = JSON.parse(readFileSync("nemo-ui.lock.json", "utf8"));
   const files = new Map();
   for (const file of readdirSync("src", { recursive: true })) {
