@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.agent-kit/common/presets/frontend/hooks/check-ui.mjs\"",
+            "timeout": 60,
+            "statusMessage": "UI 규칙 검사 중"
+          }
+        ]
+      }
+    ]
+  }
+}
