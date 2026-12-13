@@ -1,6 +1,6 @@
 /* JukeRoom 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.
  *
- * 음악 플레이어처럼 면은 조용하게 두고 베리 한 색으로 재생·선택·주요 동작을 가리킨다.
+ * 음악 플레이어처럼 면은 조용하게 두고 오렌지 한 색으로 재생·선택·주요 동작을 가리킨다.
  * 라이트는 따뜻한 오프화이트, 다크는 짙은 차콜. 그라데이션·유리 효과·색 그림자는 쓰지 않는다.
  *
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
@@ -34,16 +34,16 @@
   --ref-charcoal-900: oklch(0.205 0.007 60);
   --ref-charcoal-950: oklch(0.17 0.006 60);
   --ref-charcoal-ink: oklch(0.21 0.012 60);
-  /* Berry · 단일 포인트 (hue 350) */
-  --ref-berry-50: oklch(0.965 0.022 350);
-  --ref-berry-100: oklch(0.93 0.045 350);
-  --ref-berry-200: oklch(0.86 0.09 350);
-  --ref-berry-300: oklch(0.8 0.13 350);
-  --ref-berry-400: oklch(0.72 0.18 350);
-  --ref-berry-500: oklch(0.6 0.21 350);
-  --ref-berry-600: oklch(0.52 0.21 350);
-  --ref-berry-700: oklch(0.46 0.19 350);
-  --ref-berry-800: oklch(0.4 0.16 350);
+  /* Orange · 레코드 라벨에서 가져온 강조색 */
+  --ref-orange-50: oklch(0.94990 0.03046 57.92);
+  --ref-orange-100: oklch(0.92468 0.04529 55.33);
+  --ref-orange-200: oklch(0.83234 0.09680 40.37);
+  --ref-orange-300: oklch(0.80296 0.11938 44.07);
+  --ref-orange-400: oklch(0.74817 0.15857 41.49);
+  --ref-orange-500: oklch(0.59177 0.19423 36.22);
+  --ref-orange-600: oklch(0.54939 0.18621 35.51);
+  --ref-orange-700: oklch(0.48678 0.16693 35.28);
+  --ref-orange-800: oklch(0.46060 0.14320 37.28);
   /* Status */
   --ref-red-400: oklch(0.7 0.17 25);
   --ref-red-600: oklch(0.55 0.2 27);
@@ -71,12 +71,12 @@
   --sys-color-foreground: var(--ref-charcoal-ink);
   --sys-color-card: var(--ref-paper-0);
   --sys-color-popover: var(--ref-paper-0);
-  --sys-color-primary: var(--ref-berry-600);
+  --sys-color-primary: var(--ref-orange-600);
   --sys-color-primary-foreground: var(--ref-paper-0);
-  --sys-color-primary-hover: var(--ref-berry-700);
-  --sys-color-primary-soft: var(--ref-berry-50);
-  --sys-color-primary-soft-foreground: var(--ref-berry-800);
-  --sys-color-primary-soft-hover: var(--ref-berry-100);
+  --sys-color-primary-hover: var(--ref-orange-700);
+  --sys-color-primary-soft: var(--ref-orange-50);
+  --sys-color-primary-soft-foreground: var(--ref-orange-800);
+  --sys-color-primary-soft-hover: var(--ref-orange-100);
   --sys-color-secondary: var(--ref-paper-100);
   --sys-color-muted: var(--ref-paper-100);
   --sys-color-muted-foreground: var(--ref-paper-600);
@@ -85,7 +85,7 @@
   --sys-color-border: var(--ref-paper-200);
   --sys-color-border-subtle: var(--ref-paper-150);
   --sys-color-border-strong: var(--ref-paper-300);
-  --sys-color-ring: var(--ref-berry-500);
+  --sys-color-ring: var(--ref-orange-500);
   --sys-color-destructive: var(--ref-red-600);
   --sys-color-destructive-foreground: var(--ref-paper-0);
   --sys-color-destructive-hover: var(--ref-red-700);
@@ -117,7 +117,7 @@
     0 24px 48px -12px
       color-mix(in oklch, var(--ref-charcoal-ink) 22%, transparent);
   --sys-shadow-brand: 0 1px 2px 0
-    color-mix(in oklch, var(--ref-berry-800) 18%, transparent);
+    color-mix(in oklch, var(--ref-orange-800) 18%, transparent);
 
   --sys-motion-fast: var(--ref-duration-150);
 }
@@ -128,18 +128,18 @@
   --sys-color-foreground: var(--ref-paper-50);
   --sys-color-card: var(--ref-charcoal-900);
   --sys-color-popover: var(--ref-charcoal-850);
-  --sys-color-primary: var(--ref-berry-400);
+  --sys-color-primary: var(--ref-orange-400);
   --sys-color-primary-foreground: var(--ref-charcoal-950);
-  --sys-color-primary-hover: var(--ref-berry-300);
+  --sys-color-primary-hover: var(--ref-orange-300);
   --sys-color-primary-soft: color-mix(
     in oklch,
-    var(--ref-berry-400) 16%,
+    var(--ref-orange-400) 16%,
     transparent
   );
-  --sys-color-primary-soft-foreground: var(--ref-berry-200);
+  --sys-color-primary-soft-foreground: var(--ref-orange-200);
   --sys-color-primary-soft-hover: color-mix(
     in oklch,
-    var(--ref-berry-400) 24%,
+    var(--ref-orange-400) 24%,
     transparent
   );
   --sys-color-secondary: var(--ref-charcoal-800);
@@ -150,7 +150,7 @@
   --sys-color-border: var(--ref-charcoal-700);
   --sys-color-border-subtle: var(--ref-charcoal-800);
   --sys-color-border-strong: var(--ref-charcoal-650);
-  --sys-color-ring: var(--ref-berry-400);
+  --sys-color-ring: var(--ref-orange-400);
   --sys-color-destructive: var(--ref-red-400);
   --sys-color-destructive-foreground: var(--ref-charcoal-950);
   --sys-color-destructive-hover: var(--ref-red-400);

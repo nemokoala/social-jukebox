@@ -1,12 +1,12 @@
 # JukeRoom 디자인 토큰과 공통 UI
 
-JukeRoom 은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `jukeroom` 테마를 쓴다. 화면은 음악 플레이어처럼 면을 조용하게 두고, 베리 한 색으로 재생·선택·주요 동작만 가리킨다. 라이트는 따뜻한 오프화이트, 다크는 짙은 차콜이며 기기 설정(`prefers-color-scheme`)을 따른다(`next-themes`, `html.dark`).
+JukeRoom 은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `jukeroom` 테마를 쓴다. 화면은 음악 플레이어처럼 면을 조용하게 두고, 오렌지로 재생·선택·주요 동작만 가리킨다. 라이트는 따뜻한 오프화이트에 짙은 오렌지, 다크는 짙은 차콜에 밝은 오렌지를 쓰며 기기 설정(`prefers-color-scheme`)을 따른다(`next-themes`, `html.dark`).
 
 ## 3계층
 
 | 계층 | 접두어 | 예 | 파일 |
 | --- | --- | --- | --- |
-| 원시 | `--ref-*` | `--ref-berry-600`, `--ref-paper-50` | `src/styles/nemo.css` (동기화) |
+| 원시 | `--ref-*` | `--ref-orange-600`, `--ref-paper-50` | `src/styles/nemo.css` (동기화) |
 | 의미 | `--sys-*` | `--sys-color-primary`, `--sys-radius-panel` | `src/styles/nemo.css` (동기화) |
 | 컴포넌트 | `--comp-*` | `--comp-control-h-md`, `--comp-field-radius` | `src/styles/nemo.css` (동기화) |
 | 제품 전용 | `--sys-color-stage` 등 | 플레이어 무대, 레코드, QR, 헤더 높이 | `src/styles/tokens.css` |
