@@ -1,0 +1,56 @@
+/* JukeRoom 전용 토큰. 공통 테마(nemo.css · nemo-ui 의 jukeroom 테마, npm run ui:update 로 동기화)가
+ * 정의한 --ref-* · --sys-* 위에 이 제품에만 있는 역할과 치수를 더한다. nemo.css 는 고치지 않는다.
+ * 화면 코드는 globals.css 의 매핑을 거쳐 Tailwind 유틸리티(bg-stage, fill-record …)로 쓴다. */
+@import "./nemo.css";
+
+/* ─── 원시: 테마에 없는 이 제품의 값 ─────────────────────────────────── */
+:root {
+  --ref-vinyl-light: var(--ref-charcoal-ink);
+  --ref-vinyl-dark: oklch(0.12 0.004 60);
+  --ref-stage-dark: oklch(0.13 0.004 60);
+}
+
+/* ─── 의미 ───────────────────────────────────────────────────────────── */
+:root {
+  /* 플레이어 무대: 영상과 대기 화면 뒤의 면. 두 모드 모두 어둡게 두어 영상이 떠 보이지 않게 한다. */
+  --sys-color-stage: var(--ref-charcoal-ink);
+  /* 레코드 모티프(로고·대기 화면) */
+  --sys-color-record: var(--ref-vinyl-light);
+  --sys-color-record-edge: transparent;
+}
+.dark {
+  --sys-color-stage: var(--ref-stage-dark);
+  --sys-color-record: var(--ref-vinyl-dark);
+  /* 짙은 차콜 배경에서도 레코드 외곽이 보이도록 얇은 테두리를 둔다. */
+  --sys-color-record-edge: var(--ref-charcoal-650);
+}
+/* 다른 토큰을 참조하는 값은 .dark 안에서도 다시 계산되도록 함께 둔다. */
+:root,
+.dark {
+  --sys-color-stage-foreground: var(--ref-paper-50);
+  --sys-color-stage-muted: color-mix(in oklch, var(--ref-paper-50) 62%, transparent);
+  --sys-color-record-groove: color-mix(in oklch, var(--ref-paper-0) 9%, transparent);
+  --sys-color-record-label: var(--sys-color-primary);
+  /* QR 은 어느 모드에서나 흰 바탕에 짙은 점이어야 읽힌다. */
+  --sys-color-qr: var(--ref-white);
+  --sys-color-qr-foreground: var(--ref-charcoal-ink);
+  --sys-color-overlay: color-mix(in oklch, var(--ref-charcoal-ink) 45%, transparent);
+}
+.dark {
+  --sys-color-overlay: color-mix(in oklch, black 62%, transparent);
+}
+
+/* ─── 컴포넌트 ───────────────────────────────────────────────────────── */
+:root {
+  --comp-header-h: 3.5rem;
+  --comp-record-size-lg: 12rem;
+  --comp-thumb-w: 4.5rem;
+  --comp-sidebar-w: 24rem;
+  --comp-fab-size: 3.5rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --comp-header-h: 4rem;
+    --comp-record-size-lg: 15rem;
+  }
+}

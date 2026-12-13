@@ -6,7 +6,10 @@
     "dev": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prelint": "npm run ui:check",
+    "ui:update": "node scripts/nemo-ui.mjs --theme jukeroom",
+    "ui:check": "node scripts/nemo-ui.mjs --theme jukeroom --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.97.0",

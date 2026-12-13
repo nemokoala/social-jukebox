@@ -1,0 +1,31 @@
+# JukeRoom 디자인 토큰과 공통 UI
+
+JukeRoom 은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `jukeroom` 테마를 쓴다. 화면은 음악 플레이어처럼 면을 조용하게 두고, 베리 한 색으로 재생·선택·주요 동작만 가리킨다. 라이트는 따뜻한 오프화이트, 다크는 짙은 차콜이며 기기 설정(`prefers-color-scheme`)을 따른다(`next-themes`, `html.dark`).
+
+## 3계층
+
+| 계층 | 접두어 | 예 | 파일 |
+| --- | --- | --- | --- |
+| 원시 | `--ref-*` | `--ref-berry-600`, `--ref-paper-50` | `src/styles/nemo.css` (동기화) |
+| 의미 | `--sys-*` | `--sys-color-primary`, `--sys-radius-panel` | `src/styles/nemo.css` (동기화) |
+| 컴포넌트 | `--comp-*` | `--comp-control-h-md`, `--comp-field-radius` | `src/styles/nemo.css` (동기화) |
+| 제품 전용 | `--sys-color-stage` 등 | 플레이어 무대, 레코드, QR, 헤더 높이 | `src/styles/tokens.css` |
+
+- `src/app/globals.css` 의 `@theme inline` 이 `--sys-*` 를 Tailwind 이름(`bg-primary`, `text-muted-foreground`, `rounded-xl`, `shadow-sm` …)에 연결한다. 화면 코드에는 색 값(`#…`, `oklch(…)`, `fuchsia-500` 같은 팔레트)을 쓰지 않는다.
+- 제품에만 있는 역할은 `tokens.css` 에서 `--ref-*`/`--sys-*` 를 조합해 만들고 `globals.css` 에서 `bg-stage`, `fill-record`, `bg-qr` 처럼 연결한다. 다른 토큰을 참조하는 값은 `:root, .dark` 에 둔다.
+- 반경: 버튼은 테마의 알약형(`--comp-control-radius`), 입력칸은 `--comp-field-radius`, 면은 `rounded-sm`(4px)·`md`(6px)·`lg`(10px)·`xl`(16px).
+- 모티프: `src/components/brand` 의 레코드(`Vinyl`, `Wordmark`)와 사운드 파형(`Waveform`). 움직임은 재생 중인 곳에만 두고, 움직임 줄이기 설정에서는 멈춘다.
+
+## 공통 UI 업데이트
+
+Button · Input · Textarea · Card 와 `src/components/ui/appearance.ts`, `src/styles/nemo.css`, `scripts/nemo-ui.mjs` 는 nemo-ui 가 관리한다. 직접 고치지 말고 원본을 바꾼 뒤 가져온다. 나머지 `src/components/ui/*`(dialog, tabs, badge, alert …)는 이 저장소의 파일이다.
+
+```sh
+npm run ui:update -- --from ../../nemo-ui   # 로컬 원본에서 가져오기
+npm run ui:update                           # 원격 main 의 한 커밋에서 가져오기
+npm run ui:check                            # 네트워크 없이 nemo-ui.lock.json 과 비교 (npm run lint 전에 자동 실행)
+```
+
+- 관리 파일을 고쳤거나 잠금 파일에 없는 같은 이름의 파일이 있으면 아무것도 쓰지 않고 멈춘다. 관리 파일과 `nemo-ui.lock.json` 은 함께 커밋한다.
+- 업데이트 뒤 `npx tsc --noEmit`, `npm run lint`, 홈·게스트·호스트 화면의 라이트·다크, 모바일·데스크톱, 키보드 조작을 확인한다.
+- `cn`(`src/lib/utils.ts`)은 클래스 충돌을, `Slot`(`src/lib/ui-slot.ts`)은 `radix-ui` 연결을 맡는다.

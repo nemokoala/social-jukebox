@@ -10,13 +10,14 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-rose-500 via-fuchsia-500 to-sky-500 text-white shadow-sm shadow-fuchsia-500/20 [a&]:hover:brightness-110",
+          "bg-primary text-primary-foreground [a&]:hover:bg-primary-hover",
         secondary:
           "bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
         destructive:
-          "bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-destructive-foreground [a&]:hover:bg-destructive-hover focus-visible:ring-destructive/20",
+        soft: "bg-primary-soft text-primary-soft-foreground [a&]:hover:bg-primary-soft-hover",
         outline:
-          "border-fuchsia-200/70 bg-white/55 text-fuchsia-700 [a&]:hover:bg-fuchsia-50 [a&]:hover:text-fuchsia-800 dark:border-white/10 dark:bg-white/10 dark:text-fuchsia-100",
+          "border-border text-foreground [a&]:hover:bg-accent",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
       },
