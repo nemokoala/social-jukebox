@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .agent-kit/common/presets/frontend/hooks/check-ui.mjs",
+            "command": "node ../.agent-kit/common/presets/frontend/hooks/check-ui.mjs",
             "timeout": 60
           }
         ]
