@@ -1,0 +1,40 @@
+name: Check
+
+# PR마다 돈다. main에 머지된 뒤의 검사와 배포는 따로 한다.
+on:
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # 배포용 자체 러너를 쓰지 않는다. PR의 코드는 운영 서버에서 실행하지 않는다.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # agent-kit 공통본과 규칙 문서가 원본과 같은지
+      - run: npm run kit:check
+
+      # nemo-ui에서 받은 파일이 원본과 같은지
+      - run: npm run ui:check
+
+      # 디자인 토큰·공통 컴포넌트 규칙만 본다. 전체 lint는 기존 오류를 고친 뒤에 넣는다.
+      - name: UI rules
+        run: git ls-files "src/**/*.ts" "src/**/*.tsx" | xargs node .agent-kit/common/presets/frontend/hooks/check-ui.mjs
+
+      - run: npx tsc --noEmit
