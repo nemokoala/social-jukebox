@@ -28,4 +28,4 @@ npm run ui:check                            # 네트워크 없이 nemo-ui.lock.j
 
 - 관리 파일을 고쳤거나 잠금 파일에 없는 같은 이름의 파일이 있으면 아무것도 쓰지 않고 멈춘다. 관리 파일과 `nemo-ui.lock.json` 은 함께 커밋한다.
 - 업데이트 뒤 `npx tsc --noEmit`, `npm run lint`, 홈·게스트·호스트 화면의 라이트·다크, 모바일·데스크톱, 키보드 조작을 확인한다.
-- `cn`(`src/lib/utils.ts`)은 클래스 충돌을, `Slot`(`src/lib/ui-slot.ts`)은 `radix-ui` 연결을 맡는다.
+- `cn`(`src/lib/utils.ts`)은 클래스 충돌을 맡는다. Radix는 공통 컴포넌트가 `radix-ui` 패키지에서 직접 가져온다.
