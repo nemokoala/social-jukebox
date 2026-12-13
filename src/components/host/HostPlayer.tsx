@@ -14,6 +14,8 @@ import { PlaylistSong } from "../../types/types";
 interface HostPlayerProps {
   code: string | null;
   currentSong: PlaylistSong | null;
+  /** 플레이어가 실제로 재생 중인지(일시정지·종료면 false) */
+  isPlaying: boolean;
   showAlert: boolean;
   setShowAlert: (v: boolean) => void;
   opts: YouTubeProps["opts"];
@@ -25,6 +27,7 @@ interface HostPlayerProps {
 export function HostPlayer({
   code,
   currentSong,
+  isPlaying,
   showAlert,
   setShowAlert,
   opts,
@@ -131,10 +134,10 @@ export function HostPlayer({
                   transition={{ duration: 0.25, ease: "easeOut" }}
                 >
                   <div className="flex items-center gap-3 p-3 md:gap-4 md:px-5 md:py-4">
-                    <Vinyl spinning className="size-10 md:size-12" />
+                    <Vinyl spinning={isPlaying} className="size-10 md:size-12" />
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-2 text-xs font-semibold text-primary">
-                        <Waveform active className="h-3" />
+                        <Waveform active={isPlaying} className="h-3" />
                         {t("now_playing")}
                       </p>
                       <h3

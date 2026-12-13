@@ -14,6 +14,8 @@ interface HostSidebarProps {
   code: string | null;
   playlist: PlaylistSong[];
   currentSong: PlaylistSong | null;
+  /** 플레이어가 실제로 재생 중인지(일시정지·종료면 false) */
+  isPlaying: boolean;
   showShare: boolean;
   setShowShare: React.Dispatch<React.SetStateAction<boolean>>;
   handleReconnect: () => void;
@@ -28,6 +30,7 @@ export function HostSidebar({
   code,
   playlist,
   currentSong,
+  isPlaying,
   showShare,
   setShowShare,
   handleReconnect,
@@ -153,7 +156,7 @@ export function HostSidebar({
           <ol className="space-y-0.5 p-2 md:p-3">
             <AnimatePresence initial={false}>
               {playlist.map((song, index) => {
-                const isPlaying = currentSong?.id === song.id;
+                const isCurrent = currentSong?.id === song.id;
 
                 return (
                   <motion.li
@@ -167,10 +170,10 @@ export function HostSidebar({
                     <button
                       type="button"
                       onClick={() => handlePlaySong(song, index)}
-                      aria-current={isPlaying ? "true" : undefined}
+                      aria-current={isCurrent ? "true" : undefined}
                       className={cn(
                         "group flex min-h-14 w-full items-center gap-3 rounded-md px-2.5 py-2 text-left transition-colors duration-(--sys-motion-fast) outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        isPlaying
+                        isCurrent
                           ? "cursor-default bg-primary-soft text-primary-soft-foreground"
                           : "cursor-pointer hover:bg-accent",
                       )}
@@ -178,11 +181,11 @@ export function HostSidebar({
                       <span
                         className={cn(
                           "tabular flex w-5 shrink-0 justify-center text-xs font-semibold",
-                          isPlaying ? "text-primary" : "text-muted-foreground",
+                          isCurrent ? "text-primary" : "text-muted-foreground",
                         )}
                       >
-                        {isPlaying ? (
-                          <Waveform active bars={3} className="h-3.5" />
+                        {isCurrent ? (
+                          <Waveform active={isPlaying} bars={3} className="h-3.5" />
                         ) : (
                           index + 1
                         )}
@@ -199,11 +202,11 @@ export function HostSidebar({
                         <span
                           className={cn(
                             "line-clamp-2 text-sm leading-snug font-medium break-words",
-                            !isPlaying && "text-foreground",
+                            !isCurrent && "text-foreground",
                           )}
                           dangerouslySetInnerHTML={{ __html: song.title }}
                         />
-                        {isPlaying && (
+                        {isCurrent && (
                           <span className="mt-0.5 text-xs font-semibold text-primary">
                             {t("now_playing")}
                           </span>
