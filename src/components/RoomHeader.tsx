@@ -17,6 +17,7 @@ interface RoomHeaderProps {
 }
 
 const codeChip =
+  // eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다.
   "tabular inline-flex h-6 items-center gap-1.5 rounded-sm bg-primary-soft px-2 font-mono text-xs font-bold tracking-[0.18em] text-primary-soft-foreground";
 
 export function RoomHeader({
@@ -51,6 +52,7 @@ export function RoomHeader({
             <span className="hidden truncate md:inline">{subtitle}</span>
           )}
           {isHost && onCopy ? (
+            // eslint-disable-next-line no-restricted-syntax -- 방 코드 칩 전체가 복사 동작이다. Button 모양과 다르다.
             <button
               type="button"
               onClick={onCopy}

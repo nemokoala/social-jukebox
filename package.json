@@ -9,7 +9,10 @@
     "lint": "eslint",
     "prelint": "npm run ui:check",
     "ui:update": "node scripts/nemo-ui.mjs --theme jukeroom",
-    "ui:check": "node scripts/nemo-ui.mjs --theme jukeroom --check"
+    "ui:check": "node scripts/nemo-ui.mjs --theme jukeroom --check",
+    "kit:update": "node .agent-kit/common/kit.mjs update",
+    "kit:sync": "node .agent-kit/common/kit.mjs sync",
+    "kit:check": "node .agent-kit/common/kit.mjs check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.97.0",

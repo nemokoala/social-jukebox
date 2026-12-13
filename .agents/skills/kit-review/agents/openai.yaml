@@ -1,0 +1,4 @@
+interface:
+  display_name: "변경 사항 리뷰"
+  short_description: "코드를 변경하지 않고 diff 또는 PR의 결함과 회귀 가능성을 검토할 때 사용한다."
+  default_prompt: "$kit-review 스킬로 변경 사항 리뷰 작업을 진행해 줘."

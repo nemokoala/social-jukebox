@@ -15,6 +15,7 @@ export function Waveform({ className, active = false, bars = 5 }: WaveformProps)
   return (
     <span
       aria-hidden="true"
+      // eslint-disable-next-line no-restricted-syntax -- 파형 막대 사이 2px. 브랜드 모티프의 고정 치수다.
       className={cn("inline-flex h-4 items-end gap-[2px]", className)}
     >
       {BARS.slice(0, bars).map((height, i) => (

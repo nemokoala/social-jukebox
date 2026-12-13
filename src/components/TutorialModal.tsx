@@ -45,6 +45,7 @@ export function TutorialModal() {
             >
               <span className="relative flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-soft-foreground">
                 <Icon className="size-4" />
+                {/* eslint-disable-next-line no-restricted-syntax -- 규칙 도입 전부터 있던 임의 값. 화면을 다시 디자인할 때 토큰으로 옮긴다. */}
                 <span className="tabular absolute -top-1.5 -left-1.5 flex size-4.5 items-center justify-center rounded-full bg-primary text-[0.625rem] font-bold text-primary-foreground">
                   {index + 1}
                 </span>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "변경 범위 검증"
+  short_description: "구현 후 또는 명시적 검증 요청 시 변경 사항에 맞는 검사와 실제 동작 확인을 수행한다."
+  default_prompt: "$kit-verify 스킬로 변경 범위 검증 작업을 진행해 줘."
