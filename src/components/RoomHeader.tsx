@@ -1,8 +1,11 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Copy, Radio, Home } from "lucide-react";
+import { Copy, House } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { buttonVariants } from "@/components/ui/button";
+import { Vinyl } from "@/components/brand/Vinyl";
+import { cn } from "@/lib/utils";
 
 interface RoomHeaderProps {
   title: string;
@@ -13,6 +16,9 @@ interface RoomHeaderProps {
   rightElement?: React.ReactNode;
 }
 
+const codeChip =
+  "tabular inline-flex h-6 items-center gap-1.5 rounded-sm bg-primary-soft px-2 font-mono text-xs font-bold tracking-[0.18em] text-primary-soft-foreground";
+
 export function RoomHeader({
   title,
   code,
@@ -21,36 +27,49 @@ export function RoomHeader({
   onCopy,
   rightElement,
 }: RoomHeaderProps) {
+  const t = useTranslations("Common");
+  const tHost = useTranslations("HostRoom");
   return (
-    <header className="px-4 md:px-6 py-3 md:py-4 border-b bg-card/80 backdrop-blur-md flex justify-between items-center z-10 shadow-sm sticky top-0 shrink-0">
-      <div className="flex items-center gap-2 md:gap-3">
-        <Link
-          href="/"
-          className="h-9 w-9 md:h-10 md:w-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors shrink-0"
-        >
-          <Home className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground hover:text-foreground" />
-        </Link>
-        <div className="h-9 w-9 md:h-10 md:w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
-          <Radio className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-        </div>
-        <div>
-          <h1 className="text-base md:text-xl font-bold tracking-tight leading-tight whitespace-nowrap">
-            {title}
-          </h1>
-          <div className="text-xs md:text-sm text-muted-foreground flex items-center gap-1.5 md:gap-2">
-            {subtitle && <span className="hidden sm:inline">{subtitle}</span>}
-            <Badge
-              variant="secondary"
-              className={`font-mono px-1.5 md:px-2 py-0 h-5 md:h-6 flex items-center ${isHost ? "cursor-pointer hover:bg-secondary/80 transition-colors" : ""}`}
-              onClick={isHost && onCopy ? onCopy : undefined}
+    <header className="sticky top-0 z-20 flex h-(--comp-header-h) shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:gap-3 sm:px-5">
+      <Link
+        href="/"
+        aria-label={t("home")}
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "icon-sm" }),
+          "-ml-1",
+        )}
+      >
+        <House />
+      </Link>
+      <Vinyl className="hidden size-8 sm:block" />
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-base leading-tight font-bold tracking-tight sm:text-lg">
+          {title}
+        </h1>
+        <div className="mt-0.5 flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:text-sm">
+          {subtitle && (
+            <span className="hidden truncate md:inline">{subtitle}</span>
+          )}
+          {isHost && onCopy ? (
+            <button
+              type="button"
+              onClick={onCopy}
+              aria-label={`${tHost("btn_copy_code")} ${code}`}
+              className={cn(
+                codeChip,
+                "cursor-pointer transition-colors hover:bg-primary-soft-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+              )}
             >
-              {code} {isHost && <Copy className="w-3 h-3 ml-1.5 opacity-50" />}
-            </Badge>
-          </div>
+              {code}
+              <Copy className="size-3 opacity-70" />
+            </button>
+          ) : (
+            <span className={codeChip}>{code}</span>
+          )}
         </div>
       </div>
 
-      {rightElement && <div className="ml-2 shrink-0">{rightElement}</div>}
+      {rightElement && <div className="shrink-0">{rightElement}</div>}
     </header>
   );
 }

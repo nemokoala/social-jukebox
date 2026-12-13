@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Search, Link } from "lucide-react";
+import { Search, Link, Plus } from "lucide-react";
 import { SearchTab } from "@/components/SearchTab";
 import { LinkTab } from "@/components/LinkTab";
 
@@ -19,6 +22,7 @@ interface SearchDialogProps {
 }
 
 export function SearchDialog({ roomId, trigger }: SearchDialogProps) {
+  const t = useTranslations("AddSong");
   const [open, setOpen] = useState(false);
 
   /**
@@ -41,32 +45,35 @@ export function SearchDialog({ roomId, trigger }: SearchDialogProps) {
         {trigger ? (
           trigger
         ) : (
-          <button className="w-full py-4 px-4 bg-primary text-primary-foreground font-semibold rounded-md shadow flex items-center justify-center space-x-2">
-            <span>+ YouTube에서 곡 추가</span>
-          </button>
+          <Button size="lg" className="w-full">
+            <Plus />
+            {t("default_trigger")}
+          </Button>
         )}
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-md max-h-[80vh] flex flex-col">
-        <DialogHeader>
-          <DialogTitle>곡 추가</DialogTitle>
+      {/* 모바일에서는 위쪽에 붙여 키보드가 올라와도 입력칸과 결과가 가려지지 않게 한다. */}
+      <DialogContent className="top-3 flex max-h-[min(85dvh,42rem)] translate-y-0 flex-col sm:top-[50%] sm:max-w-lg sm:translate-y-[-50%]">
+        <DialogHeader className="pr-8 text-left">
+          <DialogTitle>{t("dialog_title")}</DialogTitle>
+          <DialogDescription>{t("dialog_description")}</DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue="search" className="flex flex-col flex-1 min-h-0">
+        <Tabs defaultValue="search" className="flex min-h-0 flex-1 flex-col">
           <TabsList className="w-full">
-            <TabsTrigger value="search" className="flex-1 gap-1.5">
-              <Search className="w-3.5 h-3.5" />
-              검색
+            <TabsTrigger value="search" className="flex-1">
+              <Search />
+              {t("tab_search")}
             </TabsTrigger>
-            <TabsTrigger value="link" className="flex-1 gap-1.5">
-              <Link className="w-3.5 h-3.5" />
-              링크로 추가
+            <TabsTrigger value="link" className="flex-1">
+              <Link />
+              {t("tab_link")}
             </TabsTrigger>
           </TabsList>
 
           <TabsContent
             value="search"
-            className="flex flex-col flex-1 min-h-0 mt-3"
+            className="mt-3 flex min-h-0 flex-1 flex-col"
           >
             <SearchTab
               key={`search-${tabKey}`}

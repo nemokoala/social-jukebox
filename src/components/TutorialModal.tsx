@@ -7,81 +7,58 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Music, Info, Users, Headphones, Play } from "lucide-react";
+import { Headphones, Info, Speaker, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Vinyl } from "@/components/brand/Vinyl";
+
+const STEPS = [
+  { icon: Speaker, title: "host_title", desc: "host_desc" },
+  { icon: Users, title: "guest_title", desc: "guest_desc" },
+  { icon: Headphones, title: "listen_title", desc: "listen_desc" },
+] as const;
 
 export function TutorialModal() {
   const t = useTranslations("TutorialModal");
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="rounded-full bg-white/55 px-4 font-semibold text-fuchsia-700 shadow-sm shadow-fuchsia-500/10 backdrop-blur transition-colors hover:bg-white/85 hover:text-rose-600 dark:bg-white/10 dark:text-fuchsia-100 dark:hover:bg-white/15"
-        >
-          <Info className="w-4 h-4 mr-2" />
+        <Button variant="ghost" size="sm">
+          <Info />
           {t("btn_text")}
         </Button>
       </DialogTrigger>
-      <DialogContent className="gap-6 border-white bg-white shadow-2xl shadow-fuchsia-500/25 sm:max-w-md dark:border-white/10 dark:bg-slate-950">
-        <DialogHeader className="gap-2">
-          <DialogTitle className="flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 via-fuchsia-600 to-sky-500 bg-clip-text text-2xl font-black text-transparent">
-            <Music className="h-6 w-6 text-fuchsia-500" />
-            {t("title")}
-          </DialogTitle>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto sm:max-w-md">
+        <DialogHeader className="items-center gap-3 text-center sm:text-center">
+          <Vinyl className="size-12" />
+          <DialogTitle className="text-2xl">{t("title")}</DialogTitle>
           <DialogDescription
-            className="text-center text-base text-slate-600 dark:text-slate-300"
+            className="text-base break-keep text-muted-foreground"
             dangerouslySetInnerHTML={{ __html: t.raw("description") }}
           />
         </DialogHeader>
 
-        <div className="space-y-2 rounded-lg">
-          <div className="flex items-start gap-4 rounded-xl bg-gradient-to-r from-rose-100 to-fuchsia-100 p-4 dark:from-rose-500/15 dark:to-fuchsia-500/15">
-            <div className="h-fit shrink-0 rounded-full bg-rose-500/20 p-2">
-              <Play className="h-5 w-5 text-rose-600 dark:text-rose-400" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-slate-900 mb-1 dark:text-slate-50">
-                {t("host_title")}
-              </h4>
-              <p
-                className="text-sm text-slate-700 leading-relaxed dark:text-slate-300"
-                dangerouslySetInnerHTML={{ __html: t.raw("host_desc") }}
-              />
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 rounded-xl bg-gradient-to-r from-sky-100 to-cyan-100 p-4 dark:from-sky-500/15 dark:to-cyan-500/15">
-            <div className="h-fit shrink-0 rounded-full bg-sky-500/20 p-2">
-              <Users className="h-5 w-5 text-sky-600 dark:text-sky-400" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-slate-900 mb-1 dark:text-slate-50">
-                {t("guest_title")}
-              </h4>
-              <p
-                className="text-sm text-slate-700 leading-relaxed dark:text-slate-300"
-                dangerouslySetInnerHTML={{ __html: t.raw("guest_desc") }}
-              />
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 rounded-xl bg-gradient-to-r from-amber-100 to-orange-100 p-4 dark:from-amber-400/15 dark:to-orange-500/15">
-            <div className="h-fit shrink-0 rounded-full bg-amber-400/30 p-2">
-              <Headphones className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-slate-900 mb-1 dark:text-slate-50">
-                {t("listen_title")}
-              </h4>
-              <p
-                className="text-sm text-slate-700 leading-relaxed dark:text-slate-300"
-                dangerouslySetInnerHTML={{ __html: t.raw("listen_desc") }}
-              />
-            </div>
-          </div>
-        </div>
+        <ol className="flex flex-col gap-2">
+          {STEPS.map(({ icon: Icon, title, desc }, index) => (
+            <li
+              key={title}
+              className="flex items-start gap-3.5 rounded-lg bg-muted p-4"
+            >
+              <span className="relative flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-soft-foreground">
+                <Icon className="size-4" />
+                <span className="tabular absolute -top-1.5 -left-1.5 flex size-4.5 items-center justify-center rounded-full bg-primary text-[0.625rem] font-bold text-primary-foreground">
+                  {index + 1}
+                </span>
+              </span>
+              <div className="min-w-0">
+                <h3 className="mb-1 font-semibold">{t(title)}</h3>
+                <p
+                  className="text-sm leading-relaxed break-keep text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground"
+                  dangerouslySetInnerHTML={{ __html: t.raw(desc) }}
+                />
+              </div>
+            </li>
+          ))}
+        </ol>
       </DialogContent>
     </Dialog>
   );

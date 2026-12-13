@@ -12,9 +12,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Disc3, Loader2, Music, Radio, Sparkles } from "lucide-react";
+import { Loader2, Speaker } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { TutorialModal } from "@/components/TutorialModal";
+import { Vinyl, Wordmark } from "@/components/brand/Vinyl";
+import { Waveform } from "@/components/brand/Waveform";
 
 export default function Home() {
   const t = useTranslations("Index");
@@ -85,116 +87,121 @@ export default function Home() {
   };
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#fff7ed] p-4 text-slate-950 dark:bg-[#12071f] dark:text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(244,63,94,0.28),transparent_28%),radial-gradient(circle_at_80%_12%,rgba(14,165,233,0.26),transparent_30%),radial-gradient(circle_at_50%_92%,rgba(250,204,21,0.24),transparent_32%),linear-gradient(135deg,#fff7ed_0%,#fdf2f8_38%,#eef2ff_100%)] dark:bg-[radial-gradient(circle_at_18%_18%,rgba(244,63,94,0.26),transparent_28%),radial-gradient(circle_at_82%_10%,rgba(14,165,233,0.24),transparent_30%),radial-gradient(circle_at_52%_92%,rgba(250,204,21,0.16),transparent_34%),linear-gradient(135deg,#12071f_0%,#21113d_42%,#061827_100%)]" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/50 to-transparent dark:from-white/10" />
-      <div className="relative w-full max-w-md space-y-7">
-        <div className="flex flex-col items-center space-y-5">
-          <div className="flex flex-col items-center space-y-3 text-center">
-            <div className="relative rounded-[2rem] bg-gradient-to-br from-rose-500 via-fuchsia-500 to-sky-400 p-[3px] shadow-2xl shadow-fuchsia-500/20">
-              <div className="rounded-[1.8rem] bg-white/88 p-4 backdrop-blur dark:bg-slate-950/70">
-                <Music className="h-9 w-9 text-fuchsia-600 dark:text-fuchsia-300" />
-              </div>
-              <Sparkles className="absolute -right-2 -top-2 h-5 w-5 fill-amber-300 text-amber-300" />
-            </div>
-            <h1 className="bg-gradient-to-r from-rose-600 via-fuchsia-600 to-sky-500 bg-clip-text text-5xl font-black tracking-tighter text-transparent sm:text-6xl">
-              {t("title")}
-            </h1>
-            <p className="text-base font-medium text-slate-600 dark:text-slate-300">
-              {t("description")}
-            </p>
-            <div className="flex h-9 items-end gap-1.5" aria-hidden="true">
-              {[18, 28, 14, 34, 22, 30, 16].map((height, index) => (
-                <span
-                  key={height + index}
-                  className="w-2 rounded-full bg-gradient-to-t from-sky-400 via-fuchsia-500 to-amber-300 shadow-sm shadow-fuchsia-500/30"
-                  style={{ height }}
-                />
-              ))}
-            </div>
-          </div>
-          <TutorialModal />
-        </div>
+    <div className="flex min-h-dvh flex-col">
+      <header className="mx-auto flex h-(--comp-header-h) w-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <Wordmark className="text-lg" />
+        <TutorialModal />
+      </header>
 
-        <Card className="overflow-hidden border-white/70 bg-white/78 shadow-2xl shadow-rose-500/10 backdrop-blur-xl dark:border-white/10 dark:bg-white/10 dark:shadow-fuchsia-950/30">
-          <CardHeader>
-            <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-fuchsia-500 text-white shadow-lg shadow-sky-500/25">
-              <Radio className="h-5 w-5" />
-            </div>
-            <CardTitle className="text-xl">{t("join_title")}</CardTitle>
-            <CardDescription className="text-slate-600 dark:text-slate-300">
-              {t("join_description")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleJoinRoom} className="flex space-x-2">
-              <Input
-                placeholder={t("join_placeholder")}
-                className="h-12 rounded-xl border-white/80 bg-white/90 px-4 text-base uppercase shadow-inner shadow-slate-200/70 placeholder:text-slate-400 focus-visible:ring-fuchsia-400/40 dark:border-white/10 dark:bg-white/10 dark:shadow-none"
-                maxLength={4}
-                value={roomCode}
-                onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                disabled={isJoining || isCreating}
-              />
-              <Button
-                type="submit"
-                disabled={isJoining || isCreating || roomCode.length !== 4}
-                className="h-12 rounded-xl bg-gradient-to-r from-rose-500 via-fuchsia-500 to-sky-500 px-5 text-white shadow-lg shadow-fuchsia-500/25 hover:brightness-110"
+      <main className="mx-auto grid w-full max-w-5xl flex-1 content-center gap-8 px-4 pt-4 pb-12 sm:px-6 md:grid-cols-[1.15fr_1fr] md:gap-14 md:pb-20">
+        <section className="flex flex-col justify-center gap-5">
+          <p className="flex items-center gap-2.5 text-sm font-semibold text-primary">
+            <Waveform className="h-3.5" />
+            {t("tagline")}
+          </p>
+          <h1 className="text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance break-keep sm:text-6xl">
+            {t("description")}
+          </h1>
+          {/* 데스크톱 장식: 레코드 한 장과 파형. 동작은 재생 화면에만 둔다. */}
+          <div
+            className="mt-6 hidden items-center gap-6 md:flex"
+            aria-hidden="true"
+          >
+            <Vinyl className="size-(--comp-record-size-lg)" />
+            <Waveform bars={10} className="h-24 gap-1.5 text-border-strong [&>span]:w-2" />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-4" aria-label={t("title")}>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-xl">{t("join_title")}</CardTitle>
+              <CardDescription>{t("join_description")}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form
+                onSubmit={handleJoinRoom}
+                className="flex flex-col gap-3 sm:flex-row"
               >
-                {isJoining ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                ) : null}
-                {t("join_button")}
-              </Button>
-            </form>
-            {errorText && (
-              <p className="mt-3 text-sm font-medium text-rose-600 dark:text-rose-300">
-                {errorText}
+                <label htmlFor="room-code" className="sr-only">
+                  {t("join_code_label")}
+                </label>
+                <Input
+                  id="room-code"
+                  placeholder={t("join_placeholder")}
+                  className="tabular h-(--comp-control-h-lg) text-center sm:flex-1 font-mono text-xl font-bold tracking-[0.4em] uppercase placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-normal"
+                  maxLength={4}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  enterKeyHint="go"
+                  aria-describedby={
+                    errorText ? "room-code-error room-code-hint" : "room-code-hint"
+                  }
+                  aria-invalid={errorText ? true : undefined}
+                  value={roomCode}
+                  onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+                  disabled={isJoining || isCreating}
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isJoining || isCreating || roomCode.length !== 4}
+                  className="sm:min-w-28"
+                >
+                  {isJoining && <Loader2 className="animate-spin" />}
+                  {isJoining ? t("join_loading") : t("join_button")}
+                </Button>
+              </form>
+              {errorText && (
+                <p
+                  id="room-code-error"
+                  role="alert"
+                  className="mt-3 rounded-md bg-destructive-soft px-3.5 py-2.5 text-sm font-medium text-destructive"
+                >
+                  {errorText}
+                </p>
+              )}
+              <p
+                id="room-code-hint"
+                className="mt-2.5 text-xs text-muted-foreground"
+              >
+                {t("join_hint")}
               </p>
-            )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <span className="h-px w-full bg-gradient-to-r from-transparent via-fuchsia-300 to-transparent dark:via-fuchsia-400/50" />
+          <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            {t("or")}
+            <span className="h-px flex-1 bg-border" />
           </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="rounded-full bg-white/80 px-3 py-1 font-semibold text-fuchsia-600 shadow-sm backdrop-blur dark:bg-slate-950/60 dark:text-fuchsia-200">
-              {t("or")}
-            </span>
-          </div>
-        </div>
 
-        <Card className="overflow-hidden border-white/70 bg-white/78 shadow-2xl shadow-sky-500/10 backdrop-blur-xl dark:border-white/10 dark:bg-white/10 dark:shadow-sky-950/30">
-          <CardHeader>
-            <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 via-rose-500 to-fuchsia-600 text-white shadow-lg shadow-rose-500/25">
-              <Disc3 className="h-5 w-5" />
+          <div className="flex flex-col gap-4 rounded-xl border border-dashed border-border-strong p-(--comp-panel-padding) sm:flex-row sm:items-center">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-soft-foreground">
+                <Speaker className="size-4" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="font-bold">{t("create_title")}</h2>
+                <p className="text-sm text-muted-foreground">
+                  {t("create_description")}
+                </p>
+              </div>
             </div>
-            <CardTitle className="text-xl">{t("create_title")}</CardTitle>
-            <CardDescription className="text-slate-600 dark:text-slate-300">
-              {t("create_description")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
             <Button
+              variant="outline"
               onClick={handleCreateRoom}
               disabled={isCreating || isJoining}
-              className="h-12 w-full rounded-xl border border-fuchsia-200/70 bg-white/85 text-base font-bold text-fuchsia-700 shadow-lg shadow-fuchsia-500/10 hover:bg-fuchsia-50 hover:text-fuchsia-800 dark:border-white/10 dark:bg-white/10 dark:text-fuchsia-100 dark:hover:bg-white/15"
-              variant="outline"
+              className="sm:shrink-0"
             >
-              {isCreating ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  {t("create_loading")}
-                </>
-              ) : (
-                t("create_button")
-              )}
+              {isCreating && <Loader2 className="animate-spin" />}
+              {isCreating ? t("create_loading") : t("create_button")}
             </Button>
-          </CardContent>
-        </Card>
-      </div>
-    </main>
+          </div>
+
+        </section>
+      </main>
+    </div>
   );
 }

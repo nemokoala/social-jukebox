@@ -209,7 +209,7 @@ export default function HostRoom({
   };
 
   return (
-    <div className="flex flex-col md:flex-row w-full bg-background text-foreground h-dvh overflow-y-auto">
+    <div className="flex h-dvh w-full flex-col overflow-y-auto bg-background text-foreground md:flex-row md:overflow-hidden">
       <HostPlayer
         code={code}
         currentSong={currentSong}

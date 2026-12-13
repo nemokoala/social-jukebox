@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, Link, Music } from "lucide-react";
+import { Loader2, Link, Plus } from "lucide-react";
 import { getYouTubeVideoByUrl, YouTubeVideo } from "@/app/actions/youtube";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -14,6 +15,7 @@ interface LinkTabProps {
 }
 
 export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
+  const t = useTranslations("AddSong");
   const [linkUrl, setLinkUrl] = useState("");
   const [linkPreview, setLinkPreview] = useState<YouTubeVideo | null>(null);
   const [isFetchingLink, startLinkTransition] = useTransition();
@@ -27,7 +29,7 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
     startLinkTransition(async () => {
       const video = await getYouTubeVideoByUrl(linkUrl);
       if (!video) {
-        toast.error("유효한 YouTube 링크가 아니거나 비공개 영상입니다.");
+        toast.error(t("link_invalid"));
         return;
       }
       setLinkPreview(video);
@@ -49,11 +51,11 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
 
       if (error) throw error;
 
-      toast.success("곡이 플레이리스트에 추가되었습니다!");
+      toast.success(t("toast_added"));
       onSuccess();
     } catch (error) {
       console.error("Error adding video:", error);
-      toast.error("곡 추가에 실패했습니다.");
+      toast.error(t("toast_failed"));
     } finally {
       setIsAddingLink(false);
     }
@@ -61,44 +63,61 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <form onSubmit={handleFetchLink} className="flex space-x-2">
-        <Input
-          placeholder="YouTube URL을 붙여넣으세요..."
-          value={linkUrl}
-          onChange={(e) => {
-            setLinkUrl(e.target.value);
-            setLinkPreview(null);
-          }}
-        />
-        <Button type="submit" disabled={isFetchingLink || !linkUrl.trim()}>
-          {isFetchingLink ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            "확인"
-          )}
-        </Button>
-      </form>
+      <div>
+        <form onSubmit={handleFetchLink} className="flex gap-2">
+          <label htmlFor="song-link" className="sr-only">
+            {t("link_label")}
+          </label>
+          <Input
+            id="song-link"
+            type="text"
+            inputMode="url"
+            enterKeyHint="go"
+            placeholder={t("link_placeholder")}
+            aria-describedby="song-link-hint"
+            value={linkUrl}
+            onChange={(e) => {
+              setLinkUrl(e.target.value);
+              setLinkPreview(null);
+            }}
+          />
+          <Button
+            type="submit"
+            variant="secondary"
+            disabled={isFetchingLink || !linkUrl.trim()}
+            className="min-w-16"
+          >
+            {isFetchingLink ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              t("link_check")
+            )}
+          </Button>
+        </form>
+        <p
+          id="song-link-hint"
+          className="mt-2 text-xs break-keep text-muted-foreground"
+        >
+          {t("link_supported")}
+        </p>
+      </div>
 
-      <p className="text-xs text-muted-foreground -mt-2">
-        youtube.com/watch, youtu.be, Shorts 링크를 지원합니다.
-      </p>
-
-      {/* 미리보기 카드 */}
+      {/* 미리보기 */}
       {linkPreview && (
-        <div className="flex items-center space-x-4 p-3 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50">
-          <div className="relative w-24 h-16 shrink-0 rounded overflow-hidden">
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-muted p-3">
+          <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-sm bg-accent">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={linkPreview.thumbnail}
-              alt={linkPreview.title}
-              className="object-cover w-full h-full"
+              alt=""
+              className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium line-clamp-2">
+          <div className="min-w-0 flex-1">
+            <p className="line-clamp-2 text-sm leading-snug font-medium break-words">
               {linkPreview.title}
             </p>
-            <p className="text-xs text-muted-foreground truncate">
+            <p className="truncate text-xs text-muted-foreground">
               {linkPreview.channelTitle}
             </p>
           </div>
@@ -107,23 +126,22 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
 
       {linkPreview && (
         <Button
+          size="lg"
           onClick={handleAddLinkVideo}
           disabled={isAddingLink}
           className="w-full"
         >
-          {isAddingLink ? (
-            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-          ) : (
-            <Music className="w-4 h-4 mr-2" />
-          )}
-          플레이리스트에 추가
+          {isAddingLink ? <Loader2 className="animate-spin" /> : <Plus />}
+          {t("link_add")}
         </Button>
       )}
 
       {!linkPreview && !isFetchingLink && (
-        <div className="flex flex-col items-center justify-center py-6 text-muted-foreground gap-2">
-          <Link className="w-8 h-8 opacity-30" />
-          <p className="text-sm">YouTube 링크를 입력하고 확인을 누르세요</p>
+        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border py-8 text-muted-foreground">
+          <Link className="size-6 text-subtle-foreground" />
+          <p className="px-4 text-center text-sm break-keep">
+            {t("link_empty")}
+          </p>
         </div>
       )}
     </div>
