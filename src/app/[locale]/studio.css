@@ -31,13 +31,6 @@
   justify-content: space-between;
   padding: 30px 0;
 }
-.studio header button {
-  border: 1px solid var(--rule);
-  border-radius: 30px;
-  padding: 0 17px;
-  height: 40px;
-  color: inherit;
-}
 .studio header circle.fill-record {
   fill: var(--ink);
 }
@@ -157,68 +150,6 @@
   position: relative;
   gap: 10px;
 }
-.studio .actions label {
-  position: absolute;
-  left: 17px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--dim);
-}
-.studio .actions input,
-.studio .actions button {
-  height: 56px;
-  border-radius: 14px;
-  font-size: 16px;
-  box-shadow: none;
-}
-.studio .actions input {
-  background: #ffffff69;
-  color: #201f1a;
-  padding-left: 48px;
-  min-width: 0;
-  letter-spacing: 0.2em;
-  font-weight: 750;
-  border: 1px solid var(--rule);
-}
-.dark .studio .actions input {
-  background: #fff1;
-  color: inherit;
-}
-.studio .actions input::placeholder {
-  color: var(--dim);
-  letter-spacing: 0;
-  font-weight: 500;
-}
-.studio .actions button {
-  font-weight: 700;
-  gap: 10px;
-}
-.studio .actions button svg {
-  width: 21px;
-  height: 21px;
-}
-.studio .actions form button {
-  background: #c63708;
-  color: white;
-  padding-inline: 22px;
-}
-.studio .actions form button:disabled {
-  opacity: 1;
-  background: #dc4816;
-}
-.studio .actions form button:hover:enabled {
-  background: #bf350b;
-}
-.studio .actions > button {
-  width: 100%;
-  background: transparent;
-  color: inherit;
-  border: 1.5px solid var(--ink);
-}
-.studio .actions > button:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
 .studio .divider {
   gap: 14px;
   font-size: 13px;
@@ -264,15 +195,6 @@
   }
   .studio main {
     grid-template-columns: 44% 56%;
-  }
-  .studio .actions form button {
-    padding-inline: 14px;
-  }
-  .studio .actions label svg {
-    display: none;
-  }
-  .studio .actions input {
-    padding-left: 12px;
   }
 }
 @media (min-width: 801px) and (max-width: 1180px) {
@@ -322,10 +244,6 @@
   .studio .actions {
     margin: 0;
   }
-  .studio .actions input,
-  .studio .actions button {
-    height: 51px;
-  }
   .studio .divider {
     margin: 10px 0;
   }
@@ -336,15 +254,8 @@
   }
 }
 @media (max-width: 410px) {
-  .studio .actions form button {
-    font-size: 14px;
-    padding-inline: 10px;
-  }
   .studio header > span {
     font-size: 20px;
-  }
-  .studio header button {
-    padding-inline: 12px;
   }
   .studio .sleeve h1 {
     font-size: 8.4vw;

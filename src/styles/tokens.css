@@ -54,21 +54,3 @@
     --comp-record-size-lg: 15rem;
   }
 }
-
-/* LP 라벨과 컨트롤에 쓰는 포인트 색 */
-:root {
-  --sys-color-primary: #c63708;
-  --sys-color-primary-hover: #a92c04;
-  --sys-color-primary-soft: #ffeadb;
-  --sys-color-primary-soft-hover: #ffdfca;
-  --sys-color-primary-soft-foreground: #97310e;
-  --sys-color-ring: #d84210;
-}
-.dark {
-  --sys-color-primary: #ff8758;
-  --sys-color-primary-hover: #ffa57e;
-  --sys-color-primary-soft: #492616;
-  --sys-color-primary-soft-hover: #62321e;
-  --sys-color-primary-soft-foreground: #ffb398;
-  --sys-color-ring: #ff8758;
-}

@@ -68,19 +68,11 @@
   border-radius: 14px;
   border: 1px solid var(--rule);
 }
-button.room-code {
+.room-code[aria-label] {
   cursor: pointer;
 }
-button.room-code:hover {
+.room-code[aria-label]:hover {
   background: var(--rule);
-}
-.room-add {
-  height: 44px;
-  border-radius: 14px;
-  padding-inline: 21px;
-  background: #d43a07;
-  color: white;
-  box-shadow: none;
 }
 .room-layout {
   display: grid;
@@ -196,15 +188,6 @@ main.room-stage .room-deck h2:after {
   line-height: 1.15;
   letter-spacing: 0.09em;
   margin: 4px 0 14px;
-}
-.invite-info button {
-  border: 1px solid #23170780;
-  color: inherit;
-  border-radius: 99px;
-  height: 32px;
-}
-.invite-info button:hover {
-  background: #fff3;
 }
 .invite-qr {
   width: 44%;
@@ -336,8 +319,7 @@ main.room-stage .room-deck h2:after {
     position: absolute;
     clip-path: inset(50%);
   }
-  .room-code,
-  .room-add {
+  .room-code {
     height: 38px;
     padding-inline: 11px;
     gap: 6px;
@@ -382,8 +364,7 @@ main.room-stage .room-deck h2:after {
   .room-bar a {
     font-size: 16px;
   }
-  .room-code,
-  .room-add {
+  .room-code {
     font-size: 13px;
     padding-inline: 8px;
   }

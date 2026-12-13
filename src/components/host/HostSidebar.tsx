@@ -101,7 +101,7 @@ export function HostSidebar({
                 <p>{t("share_code_label")}</p>
                 <strong>{code}</strong>
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
                   onClick={copyRoomUrl}
                   aria-label={t("btn_copy_link")}

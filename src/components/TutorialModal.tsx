@@ -25,7 +25,7 @@ export function TutorialModal() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm">
+        <Button variant="outline" size="sm">
           <JukeIcon name="help" />
           {t("btn_text")}
         </Button>
@@ -62,7 +62,9 @@ export function TutorialModal() {
           ))}
         </ol>
         <DialogClose asChild>
-          <Button className="guide-done">{t("done")}</Button>
+          <Button size="lg" className="mt-1 shrink-0">
+            {t("done")}
+          </Button>
         </DialogClose>
       </DialogContent>
     </Dialog>

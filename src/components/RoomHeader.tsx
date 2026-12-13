@@ -41,8 +41,8 @@ export function RoomHeader({ code, roomId, onCopy }: RoomHeaderProps) {
         <SearchDialog
           roomId={roomId}
           trigger={
-            <Button className="room-add">
-              <Plus />
+            <Button size="sm">
+              <Plus className="max-sm:hidden" />
               {t("GuestRoom.btn_add_song")}
             </Button>
           }

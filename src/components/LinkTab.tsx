@@ -134,7 +134,7 @@ export function LinkTab({ roomId, onSuccess }: LinkTabProps) {
           size="lg"
           onClick={handleAddLinkVideo}
           disabled={isAddingLink}
-          className="link-add w-full"
+          className="w-full"
         >
           {isAddingLink ? <Loader2 className="animate-spin" /> : <Plus />}
           {t("link_add")}

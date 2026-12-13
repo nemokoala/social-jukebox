@@ -216,9 +216,8 @@ export default function Home() {
         </div>
         <section className="actions" aria-label={t("title")}>
           <form onSubmit={handleJoinRoom}>
-            <label htmlFor="room-code">
-              <JukeIcon name="code" />
-              <span className="sr-only">{t("join_code_label")}</span>
+            <label htmlFor="room-code" className="sr-only">
+              {t("join_code_label")}
             </label>
             <Input
               id="room-code"
@@ -255,7 +254,13 @@ export default function Home() {
             </p>
           )}
           <div className="divider">{t("or")}</div>
-          <Button variant="outline" onClick={handleCreateRoom} disabled={busy}>
+          <Button
+            variant="outline"
+            size="lg"
+            className="w-full"
+            onClick={handleCreateRoom}
+            disabled={busy}
+          >
             {isCreating ? (
               <Loader2 className="animate-spin" />
             ) : (

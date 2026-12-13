@@ -76,7 +76,11 @@ export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
           onChange={(e) => setQuery(e.target.value)}
         />
         <Button type="submit" disabled={isPending || !query.trim()}>
-          {isPending ? <Loader2 className="animate-spin" /> : <Search />}
+          {isPending ? (
+            <Loader2 className="animate-spin" />
+          ) : (
+            <Search className="max-sm:hidden" />
+          )}
           {t("search_button")}
         </Button>
       </form>
@@ -151,7 +155,7 @@ export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
                   ) : (
                     <>
                       <Plus />
-                      {t("add")}
+                      <span className="max-sm:sr-only">{t("add")}</span>
                     </>
                   )}
                 </Button>
