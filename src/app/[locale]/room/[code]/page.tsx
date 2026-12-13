@@ -22,7 +22,6 @@ export default function GuestRoom({
 }) {
   const [code, setCode] = useState<string | null>(null);
   const queryClient = useQueryClient();
-  const [playIndex, setPlayIndex] = useState(0);
   // 구독 재등록 트리거: 증가시키면 useEffect 재실행 → 채널 cleanup + 재구독
   const [subscriptionKey, setSubscriptionKey] = useState(0);
   const [isReconnecting, setIsReconnecting] = useState(false);
@@ -47,12 +46,7 @@ export default function GuestRoom({
 
   const roomId = roomData?.id;
 
-  // DB의 play_index로 초기값 동기화
-  useEffect(() => {
-    if (roomData?.play_index !== undefined) {
-      setPlayIndex(roomData.play_index);
-    }
-  }, [roomData]);
+  const playIndex = roomData?.play_index ?? 0;
 
   // 2. 전체 재생목록 가져오기 (played_at 필터 없이 전체 목록 유지)
   const { data: playlist = [], isLoading: isPlaylistLoading } =
@@ -104,7 +98,9 @@ export default function GuestRoom({
         (payload) => {
           const newPlayIndex = payload.new.play_index;
           if (typeof newPlayIndex === "number") {
-            setPlayIndex(newPlayIndex);
+            queryClient.setQueryData<typeof roomData>(["room", code], (room) =>
+              room?.id === roomId ? { ...room, play_index: newPlayIndex } : room,
+            );
           }
         },
       )
@@ -114,7 +110,7 @@ export default function GuestRoom({
       supabase.removeChannel(playlistChannel);
       supabase.removeChannel(roomChannel);
     };
-  }, [roomId, queryClient, subscriptionKey]);
+  }, [code, roomId, queryClient, subscriptionKey]);
 
   // 수동 재연결: 최신 데이터 fetch + 구독 채널 재등록
   const handleReconnect = async () => {

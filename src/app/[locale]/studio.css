@@ -22,8 +22,8 @@
 }
 .studio header,
 .studio footer,
-.edition,
-.divider {
+.studio .edition,
+.studio .divider {
   display: flex;
   align-items: center;
 }
@@ -53,14 +53,14 @@
   align-items: center;
   padding: 30px 0 60px;
 }
-.sleeve,
-.actions {
+.studio .sleeve,
+.studio .actions {
   padding-left: 4%;
 }
-.sleeve {
+.studio .sleeve {
   align-self: end;
 }
-.edition,
+.studio .edition,
 .studio footer {
   font:
     600 12px/1 var(--font-geist-mono),
@@ -68,10 +68,10 @@
   letter-spacing: 0.14em;
   gap: 12px;
 }
-.edition {
+.studio .edition {
   color: var(--hot);
 }
-.sleeve h1 {
+.studio .sleeve h1 {
   font-size: clamp(54px, 6vw, 88px);
   letter-spacing: -0.055em;
   word-spacing: 0.045em;
@@ -79,17 +79,17 @@
   font-weight: 860;
   margin: 21px 0;
 }
-.sleeve h1 span {
+.studio .sleeve h1 span {
   color: var(--hot);
 }
-#room-code-hint {
+.studio #room-code-hint {
   font-size: clamp(15px, 1.24vw, 18px);
   letter-spacing: -0.025em;
   color: var(--dim);
   text-wrap: balance;
   word-break: keep-all;
 }
-.demo {
+.studio .demo {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -99,17 +99,17 @@
   border-radius: 12%;
   transform: translateX(3%);
 }
-.demo .deck {
+.studio .demo .deck {
   order: -1;
   pointer-events: none;
   z-index: 1;
 }
-.deck-power::before {
+.studio .deck-power::before {
   content: "";
   position: absolute;
   inset: 0;
 }
-.deck-power {
+.studio .deck-power {
   width: 100%;
   cursor: pointer;
   border-radius: 24px;
@@ -117,7 +117,7 @@
   align-items: center;
   flex-direction: column;
 }
-.power-caption {
+.studio .power-caption {
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -131,47 +131,47 @@
   margin-top: clamp(10px, 1.4vw, 24px);
   background: var(--paper);
 }
-.power-caption svg {
+.studio .power-caption svg {
   width: 16px;
   height: 16px;
   color: var(--hot);
 }
-.deck-power:hover .power-caption {
+.studio .deck-power:hover .power-caption {
   border-color: var(--hot);
 }
-.deck-power[aria-pressed="true"] .power-caption {
+.studio .deck-power[aria-pressed="true"] .power-caption {
   background: var(--ink);
   color: var(--paper);
 }
-.deck-power:focus-visible {
+.studio .deck-power:focus-visible {
   outline: 2px solid var(--hot);
 }
-.actions {
+.studio .actions {
   width: 100%;
   max-width: 444px;
   margin-top: 36px;
   align-self: start;
 }
-.actions form {
+.studio .actions form {
   display: flex;
   position: relative;
   gap: 10px;
 }
-.actions label {
+.studio .actions label {
   position: absolute;
   left: 17px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--dim);
 }
-.actions input,
-.actions button {
+.studio .actions input,
+.studio .actions button {
   height: 56px;
   border-radius: 14px;
   font-size: 16px;
   box-shadow: none;
 }
-.actions input {
+.studio .actions input {
   background: #ffffff69;
   color: #201f1a;
   padding-left: 48px;
@@ -180,53 +180,53 @@
   font-weight: 750;
   border: 1px solid var(--rule);
 }
-.dark .actions input {
+.dark .studio .actions input {
   background: #fff1;
   color: inherit;
 }
-.actions input::placeholder {
+.studio .actions input::placeholder {
   color: var(--dim);
   letter-spacing: 0;
   font-weight: 500;
 }
-.actions button {
+.studio .actions button {
   font-weight: 700;
   gap: 10px;
 }
-.actions button svg {
+.studio .actions button svg {
   width: 21px;
   height: 21px;
 }
-.actions form button {
+.studio .actions form button {
   background: #c63708;
   color: white;
   padding-inline: 22px;
 }
-.actions form button:disabled {
+.studio .actions form button:disabled {
   opacity: 1;
   background: #dc4816;
 }
-.actions form button:hover:enabled {
+.studio .actions form button:hover:enabled {
   background: #bf350b;
 }
-.actions > button {
+.studio .actions > button {
   width: 100%;
   background: transparent;
   color: inherit;
   border: 1.5px solid var(--ink);
 }
-.actions > button:hover {
+.studio .actions > button:hover {
   background: var(--ink);
   color: var(--paper);
 }
-.divider {
+.studio .divider {
   gap: 14px;
   font-size: 13px;
   margin: 15px 0;
   color: var(--dim);
 }
-.divider:before,
-.divider:after {
+.studio .divider:before,
+.studio .divider:after {
   content: "";
   flex: 1;
   height: 1px;
@@ -265,18 +265,18 @@
   .studio main {
     grid-template-columns: 44% 56%;
   }
-  .actions form button {
+  .studio .actions form button {
     padding-inline: 14px;
   }
-  .actions label svg {
+  .studio .actions label svg {
     display: none;
   }
-  .actions input {
+  .studio .actions input {
     padding-left: 12px;
   }
 }
 @media (min-width: 801px) and (max-width: 1180px) {
-  .demo {
+  .studio .demo {
     width: 94%;
     justify-self: end;
   }
@@ -294,39 +294,39 @@
     justify-content: center;
     padding: 15px 0 24px;
   }
-  .sleeve,
-  .actions {
+  .studio .sleeve,
+  .studio .actions {
     padding: 0;
     align-self: center;
   }
-  .sleeve {
+  .studio .sleeve {
     text-align: center;
   }
-  .edition {
+  .studio .edition {
     justify-content: center;
     font-size: 10px;
   }
-  .sleeve h1 {
+  .studio .sleeve h1 {
     font-size: clamp(38px, 9vw, 54px);
     margin: 10px 0;
   }
-  .sleeve h1 br {
+  .studio .sleeve h1 br {
     display: none;
   }
 
-  .demo {
+  .studio .demo {
     transform: none;
     width: min(100%, 42dvh, 410px);
     margin: 10px 0 18px;
   }
-  .actions {
+  .studio .actions {
     margin: 0;
   }
-  .actions input,
-  .actions button {
+  .studio .actions input,
+  .studio .actions button {
     height: 51px;
   }
-  .divider {
+  .studio .divider {
     margin: 10px 0;
   }
   .studio footer {
@@ -336,7 +336,7 @@
   }
 }
 @media (max-width: 410px) {
-  .actions form button {
+  .studio .actions form button {
     font-size: 14px;
     padding-inline: 10px;
   }
@@ -346,7 +346,7 @@
   .studio header button {
     padding-inline: 12px;
   }
-  .sleeve h1 {
+  .studio .sleeve h1 {
     font-size: 8.4vw;
   }
 }

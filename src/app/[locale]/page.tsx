@@ -104,7 +104,10 @@ export default function Home() {
     window.addEventListener("pagehide", stop);
     return () => {
       window.removeEventListener("pagehide", stop);
-      stop();
+      audio.pause();
+      const graph = fallback.current;
+      fallback.current = null;
+      if (graph) void graph.context.close();
     };
   }, []);
 
@@ -147,6 +150,7 @@ export default function Home() {
       await Promise.all([fallback.current?.context.resume(), audio.play()]);
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
+      audio.pause();
       setAudioError(true);
     }
   };
@@ -176,13 +180,12 @@ export default function Home() {
             src="/after-hours.mp3"
             preload="none"
             loop
-            onPlaying={() => setPlaying(true)}
+            onPlay={(event) => setPlaying(!event.currentTarget.paused)}
             onPause={() => {
               setPlaying(false);
               if (player.current?.paused)
                 void fallback.current?.context.suspend();
             }}
-            onWaiting={() => setPlaying(false)}
             onError={() => {
               setPlaying(false);
               setAudioError(true);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,7 @@ interface SearchTabProps {
 
 export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
   const t = useTranslations("AddSong");
+  const titleId = useId();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<YouTubeVideo[]>([]);
   const [submitted, setSubmitted] = useState("");
@@ -128,6 +129,7 @@ export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
                 <div className="min-w-0 flex-1">
                   <p
                     className="line-clamp-2 text-sm leading-snug font-medium break-words"
+                    id={titleId + video.id}
                     dangerouslySetInnerHTML={{ __html: video.title }}
                   />
                   <p className="truncate text-xs text-muted-foreground">
@@ -139,7 +141,7 @@ export function SearchTab({ roomId, onSuccess }: SearchTabProps) {
                   variant="soft"
                   onClick={() => handleAddVideo(video)}
                   disabled={isAddingId !== null}
-                  aria-label={t("add") + " " + video.title}
+                  aria-describedby={titleId + video.id}
                 >
                   {isAddingId === video.id ? (
                     <>
