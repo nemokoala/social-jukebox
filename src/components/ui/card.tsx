@@ -8,7 +8,7 @@ export function Card({
   variant,
   ...props
 }: ComponentProps<"div"> & {
-  variant?: "default" | "flush" | "media" | "error" | "raised";
+  variant?: "default" | "flush" | "media" | "error" | "raised" | "subtle";
 }) {
   const styles = useAppearance();
   return (
@@ -17,11 +17,14 @@ export function Card({
       className={cn(
         styles.Card,
         variant === "flush" && "gap-0 py-0",
-        variant === "media" && "h-full gap-1 border-0 py-0 shadow-none",
+        variant === "media" &&
+          "h-full gap-1 border-0 py-0 bg-(--comp-card-media-bg) shadow-none",
         variant === "error" &&
           "border-(--sys-color-destructive)/30 bg-(--sys-color-destructive)/5 px-(--comp-panel-padding)",
+        variant === "subtle" &&
+          "border-0 bg-(--sys-color-muted)/20 shadow-(--sys-shadow-overlay)",
         variant === "raised" &&
-          "border-0 bg-(--sys-color-card)/80 shadow-(--sys-shadow-overlay)",
+          "border-0 py-0 bg-(--sys-color-card)/80 shadow-(--sys-shadow-overlay)",
         className,
       )}
       {...props}

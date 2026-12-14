@@ -175,3 +175,42 @@ test("소스 편집은 변경한 JSX와 CSS를 연결하고 전체 검사는 다
   assert.match(issues[0], /#cta/);
   assert.equal(inspectProject(root).length, 2);
 });
+
+test("이름 있는 그룹, 컨테이너, 자식 변형과 높이 제한도 검사한다", () => {
+  for (const word of [
+    "group-hover/x:bg-red-500",
+    "@md:bg-red-500",
+    "*:bg-red-500",
+    "min-h-10",
+    "max-h-[90vh]",
+    "[&:hover]:@md:!bg-red-500",
+  ]) {
+    assert.equal(
+      check("", '<Action className="' + word + '" />').length,
+      1,
+      word,
+    );
+  }
+  assert.deepEqual(
+    check("", '<Action className="@md:w-full group-hover/x:flex" />'),
+    [],
+  );
+  assert.equal(check("button {min-height:1px}").length, 1);
+});
+test("외형 속성을 숨길 수 있는 spread를 차단한다", () => {
+  for (const jsx of [
+    "<Action {...p} />",
+    'const p={className:"bg-red-500"}; <Action {...p} />',
+    '<Action {...{style:{color:"red"}}} />',
+  ]) {
+    assert.equal(check("", jsx).length, 1);
+  }
+  assert.deepEqual(check("", "const p={disabled:true}; <Action {...p} />"), []);
+  assert.deepEqual(
+    check(
+      "",
+      "function Wrap({className,style,id,...rest}){return <Action {...rest} />}",
+    ),
+    [],
+  );
+});

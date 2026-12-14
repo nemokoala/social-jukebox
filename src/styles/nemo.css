@@ -281,6 +281,8 @@
   --comp-panel-radius: var(--sys-radius-panel);
   --comp-panel-padding: 1.25rem;
   --comp-card-gap: 1.25rem;
+  --sys-color-media: var(--sys-color-card);
+  --comp-card-media-bg: var(--sys-color-media);
   --comp-card-bg: var(--sys-color-card);
   --comp-card-fg: var(--sys-color-card-foreground);
   --comp-card-border: var(--sys-color-border-subtle);

@@ -7,14 +7,14 @@ import selectors from "postcss-selector-parser";
 import ts from "typescript";
 
 const visual =
-  /^(?:all$|height$|background|color$|border|outline|box-shadow|text-shadow|font|line-height|letter-spacing|padding|opacity|fill$|stroke|filter|appearance|accent-color)/;
+  /^(?:all$|(?:min-|max-)?height$|background|color$|border|outline|box-shadow|text-shadow|font|line-height|letter-spacing|padding|opacity|fill$|stroke|filter|appearance|accent-color)/;
 const utility =
-  /^(?:bg-|h-|size-|text-(?!left$|right$|center$|start$|end$|justify$)|rounded|shadow|border|ring|outline|font-|leading-|tracking-|opacity-|p[trblxyse]?-|fill-|stroke-|\[(?:background|color|border|font|padding|box-shadow))/;
+  /^(?:bg-|(?:min-|max-)?h-|size-|text-(?!left$|right$|center$|start$|end$|justify$)|rounded|shadow|border|ring|outline|font-|leading-|tracking-|opacity-|p[trblxyse]?-|fill-|stroke-|\[(?:background|color|border|font|padding|box-shadow|(?:min-|max-)?height))/;
 function overridesAppearance(word) {
   const suffix = word.includes("]:")
     ? word.slice(word.lastIndexOf("]:") + 2)
     : word;
-  const base = suffix.replace(/^(?:[\w-]+:)+/, "").replace(/^!/, "");
+  const base = suffix.replace(/^(?:[^:\[\]]+:)+/, "").replace(/^!/, "");
   return utility.test(base);
 }
 const roles = new Set([
@@ -55,6 +55,7 @@ export function checkOverrides(files, managed) {
   const slots = new Set();
   const modules = new Set();
   const classes = new Set();
+  const dialogs = new Set();
   const ids = new Set();
 
   // 같은 접두사를 쓰는 제품 전용 토큰은 허용한다.
@@ -73,6 +74,7 @@ export function checkOverrides(files, managed) {
   for (const [path, text] of files) {
     if (managed.has(path) || !/\.[jt]sx?$/.test(path)) continue;
     if (
+      !text.includes("...") &&
       !text.includes("className") &&
       !/\bid\s*=/.test(text) &&
       !text.includes("--") &&
@@ -127,6 +129,39 @@ export function checkOverrides(files, managed) {
         }
       }
     }
+    // 외형 속성을 분리한 래퍼의 나머지 props만 전달할 수 있다.
+    function safeSpread(expr) {
+      if (ts.isIdentifier(expr)) {
+        const value = initializer(expr);
+        if (value) expr = value;
+        else {
+          for (let n = expr.parent; n; n = n.parent) {
+            if (!ts.isFunctionLike(n)) continue;
+            return n.parameters.some(({ name }) => {
+              if (!ts.isObjectBindingPattern(name)) return false;
+              const keys = name.elements.map(
+                (p) => (p.propertyName ?? p.name).text,
+              );
+              return (
+                name.elements.some(
+                  (p) => p.dotDotDotToken && p.name.text === expr.text,
+                ) && ["className", "style", "id"].every((k) => keys.includes(k))
+              );
+            });
+          }
+        }
+      }
+      return (
+        ts.isObjectLiteralExpression(expr) &&
+        expr.properties.every(
+          (p) =>
+            (ts.isPropertyAssignment(p) ||
+              ts.isShorthandPropertyAssignment(p)) &&
+            !ts.isComputedPropertyName(p.name) &&
+            !["className", "style", "id"].includes(p.name.text),
+        )
+      );
+    }
     function visit(node) {
       if (ts.isPropertyAssignment(node)) {
         const key = ts.isComputedPropertyName(node.name)
@@ -149,6 +184,17 @@ export function checkOverrides(files, managed) {
         // PlainButton은 사용처가 모양을 정하며 Skeleton은 콘텐츠 크기와 모양을 따른다.
         const shared = component && component !== "PlainButton";
         for (const attr of node.attributes.properties) {
+          if (
+            shared &&
+            component !== "Dialog" &&
+            ts.isJsxSpreadAttribute(attr) &&
+            !safeSpread(attr.expression)
+          )
+            report(
+              attr,
+              name +
+                " 외형 속성이 포함될 수 있는 spread 대신 명시적인 속성 사용",
+            );
           if (!ts.isJsxAttribute(attr) || !attr.initializer) continue;
           const prop = attr.name.getText(file);
           if (shared && prop === "style" && !layoutStyle(attr.initializer))
@@ -196,11 +242,16 @@ export function checkOverrides(files, managed) {
                 if (prop === "id") ids.add(word);
                 else {
                   classes.add(word);
+                  if (component === "DialogContent") dialogs.add(word);
                   if (
                     overridesAppearance(word) &&
                     !(
+                      word === "min-h-0" &&
+                      ["Tabs", "TabsContent"].includes(component)
+                    ) &&
+                    !(
                       component === "Skeleton" &&
-                      /^(h-|size-|rounded)/.test(word)
+                      /^(?:min-h-|max-h-|h-|size-|rounded)/.test(word)
                     )
                   )
                     report(n, name + " 스타일 재정의 " + word);
@@ -260,6 +311,14 @@ export function checkOverrides(files, managed) {
       if (!targetsControl(rule)) return;
       const properties = new Set();
       rule.walkDecls((d) => {
+        // 화면 높이에 맞춘 모달의 스크롤 영역은 배치 제약이다.
+        if (
+          d.prop === "max-height" &&
+          /\d(?:d|s|l)?vh\b/.test(d.value) &&
+          dialogs.has(rule.selector.slice(1)) &&
+          rule.selector.startsWith(".")
+        )
+          return;
         if (visual.test(d.prop.toLowerCase())) properties.add(d.prop);
       });
       rule.walkAtRules("apply", (a) => {

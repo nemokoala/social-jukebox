@@ -30,6 +30,8 @@ const variant = {
     "text-(--sys-color-muted-foreground) hover:bg-(--sys-color-destructive)/10 hover:text-(--sys-color-destructive)",
   reaction:
     "bg-(--comp-button-reaction-fg)/10 text-(--comp-button-reaction-fg) ring-1 ring-inset ring-(--comp-button-reaction-fg)/30 hover:bg-(--comp-button-reaction-fg)/15",
+  solid:
+    "bg-(--comp-button-floating-bg) text-(--comp-button-primary-fg) hover:bg-(--comp-button-floating-bg-hover)",
   floating:
     "bg-(--comp-button-floating-bg) text-(--comp-button-primary-fg) shadow-lg shadow-(color:--sys-color-primary)/25 hover:bg-(--comp-button-floating-bg-hover)",
   glass:
@@ -46,12 +48,15 @@ const size = {
   // 카드 하단처럼 촘촘한 줄에 들어가는 작은 버튼
   xs: "h-(--comp-control-h-xs) gap-1 rounded-(--comp-control-radius-xs) px-(--comp-button-px-xs) text-(length:--comp-button-font-size-xs) leading-(--comp-button-leading-xs) has-[>svg]:px-(--comp-button-icon-px-xs) [&_svg:not([class*='size-'])]:size-(--comp-button-icon-size-xs)",
   sm: "h-(--comp-control-h-sm) gap-1.5 px-(--comp-button-px-sm) text-(length:--comp-button-font-size-sm) leading-(--comp-button-leading-sm) has-[>svg]:px-(--comp-button-icon-px-sm)",
+  field:
+    "h-(--comp-field-h) gap-1.5 px-(--comp-button-px-sm) text-(length:--comp-button-font-size-sm) leading-(--comp-button-leading-sm) has-[>svg]:px-(--comp-button-icon-px-sm)",
   lg: "h-(--comp-control-h-lg) px-(--comp-button-px-lg) text-(length:--comp-button-font-size-lg) leading-(--comp-button-leading-lg) has-[>svg]:px-(--comp-button-icon-px-lg)",
   icon: "size-(--comp-button-square-md)",
   "icon-xs":
     "size-(--comp-button-square-xs) rounded-(--comp-control-radius-xs) [&_svg:not([class*='size-'])]:size-(--comp-button-icon-size-xs)",
   // 표 셀처럼 작은 입력칸과 나란히 놓이는 아이콘 버튼
   "icon-sm": "size-(--comp-button-square-sm)",
+  "icon-control": "size-(--comp-control-h-md)",
   "icon-lg": "size-(--comp-button-square-lg)",
 };
 
