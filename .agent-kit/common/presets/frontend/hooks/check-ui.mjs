@@ -9,6 +9,7 @@
 //   위반 내용을 붙인 overwriteResult를 돌려준다. 수정은 이미 반영된 뒤라 되돌리지는 않는다.
 // - 훅으로 돌 때 검사 자체가 실패하면(ESLint 없음, 입력 형식 변경 등) 조용히 통과한다. 도구 사용을
 //   막지 않기 위해서다. 인수로 부른 경우(커밋 전)는 실패를 알린다.
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -93,6 +94,21 @@ export async function check(root, files) {
   return violations;
 }
 
+// Nemo UI를 쓰는 앱에서는 동기화된 검사기만 호출한다. 앱별 규칙 복제 금지.
+async function nemoOverrides(root, sources) {
+  const lockPath = path.join(root, "nemo-ui.lock.json");
+  if (!fs.existsSync(lockPath)) return [];
+  const script = "scripts/check-ui-overrides.mjs";
+  const expected = JSON.parse(fs.readFileSync(lockPath, "utf8")).files?.[script];
+  if (!expected) return [];
+  const file = path.join(root, script);
+  const source = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+  if (createHash("sha256").update(source).digest("hex") !== expected)
+    return [script + " 관리 파일이 잠금 파일과 다릅니다. npm run ui:check를 확인하세요."];
+  const { inspectProject } = await import(pathToFileURL(file).href);
+  return inspectProject(root, sources);
+}
+
 async function main() {
   // .agent-kit/common/presets/frontend/hooks/ 에서 프로젝트 루트까지
   const root = path.resolve(
@@ -113,7 +129,15 @@ async function main() {
       files = editedFiles(input);
       if (typeof input?.cwd === "string") cwd = input.cwd;
     }
-    const violations = await check(root, targets(root, cwd, files));
+    const sources = targets(root, cwd, files);
+    const violations = await check(root, sources);
+    // 커밋과 CI는 npm run ui:check에서 한 번 실행한다. 수정 직후에는
+    // JSX와 CSS가 서로 다른 파일에 있어도 잡도록 두 종류 모두에서 호출한다.
+    const cssChanged = files.some(file => file.endsWith(".css"));
+    if (hook && (sources.length || cssChanged)) {
+      // CSS 선택자는 다른 파일의 id와 className을 참조할 수 있다.
+      violations.push(...await nemoOverrides(root, cssChanged ? undefined : sources));
+    }
     if (!violations.length) {
       if (antigravity) process.stdout.write("{}\n");
       return;

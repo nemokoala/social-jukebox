@@ -5,12 +5,16 @@ import { cn } from "@/lib/utils";
 import { buttonVariants, useAppearance } from "./appearance";
 
 type ButtonProps = ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean };
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    shape?: "default" | "round";
+  };
 function Button({
   className,
   variant = "default",
   size = "default",
   asChild = false,
+  shape = "default",
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
@@ -22,6 +26,7 @@ function Button({
       data-size={size}
       className={cn(
         styles.buttonVariants({ variant, size, className }),
+        shape === "round" && "rounded-full",
         "cursor-pointer",
       )}
       {...props}

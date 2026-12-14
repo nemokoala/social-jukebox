@@ -231,6 +231,9 @@
   --comp-button-primary-bg: var(--sys-color-primary);
   --comp-button-primary-bg-hover: var(--sys-color-primary-hover);
   --comp-button-primary-fg: var(--sys-color-primary-foreground);
+  --comp-button-reaction-fg: var(--sys-color-primary-soft-foreground);
+  --comp-button-floating-bg: var(--sys-color-primary);
+  --comp-button-floating-bg-hover: var(--sys-color-primary-hover);
   --comp-button-primary-shadow: var(--sys-shadow-brand);
   --comp-button-outline-bg: var(--sys-color-card);
   --comp-button-outline-bg-hover: var(--sys-color-accent);
@@ -256,7 +259,7 @@
 
   --comp-field-h: var(--comp-control-h-md);
   --comp-field-px: 0.875rem;
-  --comp-field-radius: var(--ref-radius-12);
+  --comp-field-radius: var(--comp-control-radius);
   --comp-field-font-size: var(--sys-text-body);
   --comp-field-leading: var(--sys-text-body-leading);
   --comp-field-bg: var(--sys-color-card);
@@ -272,12 +275,14 @@
 
   --comp-textarea-py: 0.625rem;
   --comp-textarea-min-h: 5rem;
-  --comp-textarea-radius: var(--comp-field-radius);
+  --comp-textarea-radius: var(--ref-radius-12);
   --comp-textarea-leading: var(--comp-field-leading);
 
   --comp-panel-radius: var(--sys-radius-panel);
   --comp-panel-padding: 1.25rem;
   --comp-card-gap: 1.25rem;
+  --sys-color-media: var(--sys-color-card);
+  --comp-card-media-bg: var(--sys-color-media);
   --comp-card-bg: var(--sys-color-card);
   --comp-card-fg: var(--sys-color-card-foreground);
   --comp-card-border: var(--sys-color-border-subtle);
@@ -293,6 +298,7 @@
     var(--ref-charcoal-ink) 45%,
     transparent
   );
+  --comp-dialog-fullscreen-bg: color-mix(in oklab, black 95%, transparent);
   --comp-dialog-bg: var(--sys-color-popover);
   --comp-dialog-fg: var(--sys-color-popover-foreground);
   --comp-dialog-radius: var(--sys-radius-panel);
