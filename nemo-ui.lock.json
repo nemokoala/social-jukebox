@@ -1,7 +1,7 @@
 {
   "theme": "jukeroom",
   "version": 2,
-  "source": "76d6a5f9b14639655b4510cb68cdd64857c6f958",
+  "source": "42ec8b376cd524337b6864af0a6321a0cdf53cd6",
   "files": {
     "src/components/ui/button.tsx": "cd7bda8c2395a867ee917faf44068e9a3d6f7e3a4a25d59c5c82143c2a20ba16",
     "src/components/ui/input.tsx": "0d975239719401d957740c527012f7fd23b3c5ff607162baa71c4089d6558781",
@@ -14,7 +14,7 @@
     "src/components/ui/tabs.tsx": "f870b5b8a46aa1474a664d839e0e8ec244a32828061945edca1e724aaf1768f3",
     "src/components/ui/appearance.ts": "d60dbfc0fe0bb16f14f891a78ea9d62c18b153c8aa633554f52ceee4ec001006",
     "src/components/ui/appearance-base.ts": "53639c18e014393b27017329a29f7191abbdfb1fd0bf2b39ddb1188267ba7eac",
-    "src/styles/nemo.css": "7e575274b4fdce31285d1a6650ce684e3e20d249ca30012ca8a28a739c0b6e3e",
+    "src/styles/nemo.css": "35bdd8206c21ca3725c9964796e0951e8def6ac09aa8aa7e6dfa13bc5a99275a",
     "scripts/nemo-ui.mjs": "f58509e08a8233c2827c4d0397b87f8ff3b5a4ccab477bf9a791db380cc42248",
     "scripts/check-ui-overrides.mjs": "e581507326aac2e5e4101c92c65121c7def7bce8efcc3ea19908a050c4028851",
     "scripts/check-ui-overrides.test.mjs": "3e0681a68c0fc2a281ea0f72dbb4641598c6b018e107049a10fe43721ed44e5d"
