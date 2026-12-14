@@ -1,7 +1,7 @@
 {
   "theme": "jukeroom",
   "version": 2,
-  "source": "df19e084b255c4f0e38bd8211ce088ce57eea196",
+  "source": "68b58930ef2d847c7537f2ee38db1889c5731302",
   "files": {
     "src/components/ui/button.tsx": "cd7bda8c2395a867ee917faf44068e9a3d6f7e3a4a25d59c5c82143c2a20ba16",
     "src/components/ui/input.tsx": "0d975239719401d957740c527012f7fd23b3c5ff607162baa71c4089d6558781",
@@ -16,7 +16,7 @@
     "src/components/ui/appearance-base.ts": "ca8190ad99ee1f5e79f31b087157843bc6436cc676851876b2853c0d503be4e3",
     "src/styles/nemo.css": "1a051be91c6753309514d33bb4a4ec66cd7732467672996f64d9cde5ab4ade03",
     "scripts/nemo-ui.mjs": "f58509e08a8233c2827c4d0397b87f8ff3b5a4ccab477bf9a791db380cc42248",
-    "scripts/check-ui-overrides.mjs": "15d06f4b90a916c1035f68d35628d9e76d7e6a7f108d3505ca36a1e9174fcc5d",
-    "scripts/check-ui-overrides.test.mjs": "e9da52cb224d64511018e4816026cab9b81a3c3d648a4de2134c81fbba8f04ab"
+    "scripts/check-ui-overrides.mjs": "435d4cafb5ad17a78a475302c1c8e0e3727f1aa6b608ff87a5deb5ef16a7c3b3",
+    "scripts/check-ui-overrides.test.mjs": "333c21fa71ea23f24a9be6167b6df091692937077a1b291e458451ab78a7eb00"
   }
 }

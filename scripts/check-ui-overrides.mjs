@@ -74,6 +74,7 @@ export function checkOverrides(files, managed) {
     if (managed.has(path) || !/\.[jt]sx?$/.test(path)) continue;
     if (
       !text.includes("className") &&
+      !/\bid\s*=/.test(text) &&
       !text.includes("--") &&
       !text.includes("style")
     )
@@ -279,11 +280,15 @@ export function checkOverrides(files, managed) {
   return issues;
 }
 
-export function inspectProject(root = process.cwd()) {
+export function inspectProject(root = process.cwd(), sources) {
   const lock = JSON.parse(
     readFileSync(resolve(root, "nemo-ui.lock.json"), "utf8"),
   );
   const files = new Map();
+  // 소스 편집 시 해당 파일과 연결될 수 있는 CSS 및 관리 파일만 읽는다.
+  // CSS 편집과 전체 검사는 모든 소스의 id와 className을 수집한다.
+  const managed = new Set(Object.keys(lock.files));
+  const changed = sources && new Set(sources);
   // src 기반 앱과 루트에 app, components, styles 등을 둔 앱을 모두 검사한다.
   function scan(dir) {
     for (const entry of readdirSync(resolve(root, dir), {
@@ -311,12 +316,19 @@ export function inspectProject(root = process.cwd()) {
           continue;
         scan(path);
       } else if (entry.isFile() && /\.(css|[jt]sx?)$/.test(entry.name)) {
+        if (
+          changed &&
+          !managed.has(path) &&
+          !changed.has(path) &&
+          !path.endsWith(".css")
+        )
+          continue;
         files.set(path, readFileSync(resolve(root, path), "utf8"));
       }
     }
   }
   scan(lock.files["src/styles/nemo.css"] ? "src" : "");
-  return checkOverrides(files, new Set(Object.keys(lock.files)));
+  return checkOverrides(files, managed);
 }
 
 if (

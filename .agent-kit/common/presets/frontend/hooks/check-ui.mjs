@@ -95,7 +95,7 @@ export async function check(root, files) {
 }
 
 // Nemo UI를 쓰는 앱에서는 동기화된 검사기만 호출한다. 앱별 규칙 복제 금지.
-async function nemoOverrides(root) {
+async function nemoOverrides(root, sources) {
   const lockPath = path.join(root, "nemo-ui.lock.json");
   if (!fs.existsSync(lockPath)) return [];
   const script = "scripts/check-ui-overrides.mjs";
@@ -106,7 +106,7 @@ async function nemoOverrides(root) {
   if (createHash("sha256").update(source).digest("hex") !== expected)
     return [script + " 관리 파일이 잠금 파일과 다릅니다. npm run ui:check를 확인하세요."];
   const { inspectProject } = await import(pathToFileURL(file).href);
-  return inspectProject(root);
+  return inspectProject(root, sources);
 }
 
 async function main() {
@@ -133,8 +133,11 @@ async function main() {
     const violations = await check(root, sources);
     // 커밋과 CI는 npm run ui:check에서 한 번 실행한다. 수정 직후에는
     // JSX와 CSS가 서로 다른 파일에 있어도 잡도록 두 종류 모두에서 호출한다.
-    if (hook && (sources.length || files.some(file => file.endsWith(".css"))))
-      violations.push(...await nemoOverrides(root));
+    const cssChanged = files.some(file => file.endsWith(".css"));
+    if (hook && (sources.length || cssChanged)) {
+      // CSS 선택자는 다른 파일의 id와 className을 참조할 수 있다.
+      violations.push(...await nemoOverrides(root, cssChanged ? undefined : sources));
+    }
     if (!violations.length) {
       if (antigravity) process.stdout.write("{}\n");
       return;

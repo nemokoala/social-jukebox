@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkOverrides } from "./check-ui-overrides.mjs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { checkOverrides, inspectProject } from "./check-ui-overrides.mjs";
 
 function check(css, jsx = "") {
   const files = new Map([
@@ -139,4 +142,36 @@ test("컴포넌트 안에서 조합하는 클래스와 조건식의 실제 결�
   const jsx =
     'function A(){const chip="h-8";return <Action className={cn(chip,active && "rounded-lg")}/>} function B(){const chip="w-full";return <Action className={kind==="text-xs" ? chip : "flex"}/>}';
   assert.equal(check("", jsx).length, 2);
+});
+
+test("id만 지정한 공통 컴포넌트도 다른 파일의 CSS 재정의를 차단한다", () => {
+  for (const jsx of ['<Action id="cta" />', '<Action id = {"cta"} />']) {
+    assert.equal(check("#cta { background: red }", jsx).length, 1);
+    assert.deepEqual(check("#other { background: red }", jsx), []);
+  }
+});
+
+test("소스 편집은 변경한 JSX와 CSS를 연결하고 전체 검사는 다른 파일도 검사한다", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "nemo-ui-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFileSync(join(root, file), text);
+  mkdirSync(join(root, "ui"));
+  write(
+    "nemo-ui.lock.json",
+    JSON.stringify({ files: { "ui/button.tsx": "hash" } }),
+  );
+  write("ui/button.tsx", '<button data-slot="button" />');
+  write(
+    "page.tsx",
+    'import {Button} from "./ui/button"; const a = <Button id="cta" />',
+  );
+  write(
+    "other.tsx",
+    'import {Button} from "./ui/button"; const b = <Button className="bg-red-500" />',
+  );
+  write("page.css", "#cta {background: red}");
+  const issues = inspectProject(root, ["page.tsx"]);
+  assert.equal(issues.length, 1);
+  assert.match(issues[0], /#cta/);
+  assert.equal(inspectProject(root).length, 2);
 });
