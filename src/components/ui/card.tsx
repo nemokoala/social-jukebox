@@ -3,10 +3,29 @@ import { cn } from "@/lib/utils";
 
 import { useAppearance } from "./appearance";
 
-export function Card({ className, ...props }: ComponentProps<"div">) {
+export function Card({
+  className,
+  variant,
+  ...props
+}: ComponentProps<"div"> & {
+  variant?: "default" | "flush" | "media" | "error" | "raised";
+}) {
   const styles = useAppearance();
   return (
-    <div data-slot="card" className={cn(styles.Card, className)} {...props} />
+    <div
+      data-slot="card"
+      className={cn(
+        styles.Card,
+        variant === "flush" && "gap-0 py-0",
+        variant === "media" && "h-full gap-1 border-0 py-0 shadow-none",
+        variant === "error" &&
+          "border-(--sys-color-destructive)/30 bg-(--sys-color-destructive)/5 px-(--comp-panel-padding)",
+        variant === "raised" &&
+          "border-0 bg-(--sys-color-card)/80 shadow-(--sys-shadow-overlay)",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 

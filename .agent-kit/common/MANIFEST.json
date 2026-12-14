@@ -1,14 +1,14 @@
 {
   "files": {
-    ".agent-kit/common/VERSION": "20054a1ed995ee46743f9a8b99018dfbba9afb1e28554fc8014485b62ab0ed83",
+    ".agent-kit/common/VERSION": "029944ecacf1c19ca574b568f73f9c2b782a4806e0e129d3ac82d067faba7f0b",
     ".agent-kit/common/files.mjs": "837afad3ab0794c6e5ac7e5e7fa216c33f6812bccaaaac9a30a7564eab2996b7",
     ".agent-kit/common/kit.mjs": "09b17941ed710e01521c79b65ecdae2ce514f9ba3682ae505011c268e4f969af",
     ".agent-kit/common/presets/frontend/eslint/component-usage.mjs": "d557e9a6d153b30160aa2b5cd50d7f97ba374d0ad35707d22954710e41cb1917",
     ".agent-kit/common/presets/frontend/eslint/design-tokens.mjs": "889dea744c5b610d9302440dd22f3ae44fe43a698dd38c75548619b9d32a186a",
-    ".agent-kit/common/presets/frontend/hooks/check-ui.mjs": "e9c9c4d465256157c76945071d36bcb1e90c05bdcd80fe120aa9ecfb69b60489",
+    ".agent-kit/common/presets/frontend/hooks/check-ui.mjs": "9e716cc7579246fce60a86ab354af6058c98d07d3716d5952cf5496f900c6e5c",
     ".agent-kit/common/presets/frontend/rules/01-architecture.md": "61f62ab520d27a32b584d8f799b577a4e0d666f8406844b0d7bb8b399e0c94e5",
     ".agent-kit/common/presets/frontend/rules/02-components.md": "68b8f8eab5c4e055949f79b39846e05f42a88a440de49e83c1fda6d8f50ca32c",
-    ".agent-kit/common/presets/frontend/rules/03-design-system.md": "1a19006c97a318e1a968ee8e0fc7e7799ea32bd99782cdb02a097ab4047f1450",
+    ".agent-kit/common/presets/frontend/rules/03-design-system.md": "3ba97e161dd177ae85e603d946af14fbc9d1937ab34772ebb3ef60a9020ec087",
     ".agent-kit/common/presets/frontend/rules/04-accessibility.md": "23f33ec7be83ed8be2b3e62f1e5a5a94e30b2a068faa17f9ff291fd35ea38d64",
     ".agent-kit/common/presets/frontend/rules/05-responsive.md": "3022de4b48d85e472cdf732eeb0f157c7853823467845c5bb99fd160bfa0ffa7",
     ".agent-kit/common/presets/frontend/rules/06-performance.md": "6c2d9ca12e5cf5df8883074c840bd24d66ae63a0a74629b41321de64c6861c94",
@@ -53,7 +53,7 @@
     ".claude/skills/verify-ui/agents/openai.yaml": "2de539cad514cf939b94367ce8c1116896da3de303164a50f0b45e02c40b975d"
   },
   "blocks": {
-    "AGENTS.md": "f4cd8d0860ba686534f88bd77aa470cbdc8b44714ad0cecf1215a77b5c65452a",
+    "AGENTS.md": "f7a73f2b3fa1c589bd2477903245eabeca99509c40121fcc6aab6c8f2d62f8ca",
     "CLAUDE.md": "4516ff4b982ae908a4f0c2c0628040248550cbaafadebe0b70e65d4d33ca87f5",
     "GEMINI.md": "4516ff4b982ae908a4f0c2c0628040248550cbaafadebe0b70e65d4d33ca87f5"
   }

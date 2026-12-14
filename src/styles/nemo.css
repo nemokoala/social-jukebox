@@ -231,6 +231,9 @@
   --comp-button-primary-bg: var(--sys-color-primary);
   --comp-button-primary-bg-hover: var(--sys-color-primary-hover);
   --comp-button-primary-fg: var(--sys-color-primary-foreground);
+  --comp-button-reaction-fg: var(--sys-color-primary-soft-foreground);
+  --comp-button-floating-bg: var(--sys-color-primary);
+  --comp-button-floating-bg-hover: var(--sys-color-primary-hover);
   --comp-button-primary-shadow: var(--sys-shadow-brand);
   --comp-button-outline-bg: var(--sys-color-card);
   --comp-button-outline-bg-hover: var(--sys-color-accent);
@@ -293,6 +296,7 @@
     var(--ref-charcoal-ink) 45%,
     transparent
   );
+  --comp-dialog-fullscreen-bg: color-mix(in oklab, black 95%, transparent);
   --comp-dialog-bg: var(--sys-color-popover);
   --comp-dialog-fg: var(--sys-color-popover-foreground);
   --comp-dialog-radius: var(--sys-radius-panel);

@@ -24,6 +24,16 @@ const variant = {
     "bg-(--sys-color-secondary) text-(--sys-color-secondary-foreground)",
   ghost:
     "text-(--comp-button-ghost-fg) hover:bg-(--comp-button-ghost-bg-hover) hover:text-(--comp-button-ghost-fg-hover)",
+  muted:
+    "text-(--sys-color-muted-foreground) hover:bg-(--comp-button-ghost-bg-hover) hover:text-(--sys-color-foreground)",
+  "danger-ghost":
+    "text-(--sys-color-muted-foreground) hover:bg-(--sys-color-destructive)/10 hover:text-(--sys-color-destructive)",
+  reaction:
+    "bg-(--comp-button-reaction-fg)/10 text-(--comp-button-reaction-fg) ring-1 ring-inset ring-(--comp-button-reaction-fg)/30 hover:bg-(--comp-button-reaction-fg)/15",
+  floating:
+    "bg-(--comp-button-floating-bg) text-(--comp-button-primary-fg) shadow-lg shadow-(color:--sys-color-primary)/25 hover:bg-(--comp-button-floating-bg-hover)",
+  glass:
+    "bg-(--sys-color-card)/70 text-(--sys-color-foreground) ring-1 ring-(--sys-color-border) backdrop-blur hover:bg-(--sys-color-card)",
   link: "text-(--sys-color-primary) underline-offset-4 hover:underline",
   // 사진·앨범 아트·검은 스크림 위에 얹는 버튼. 색은 --sys-color-on-media(라이트·다크 모두 흰색)에서 온다.
   overlay:
@@ -179,6 +189,7 @@ const badgeVariant = {
     "bg-(--sys-color-secondary) text-(--sys-color-secondary-foreground)",
   destructive:
     "bg-(--comp-badge-destructive-bg) text-(--comp-badge-destructive-fg) [a&]:hover:bg-(--comp-badge-destructive-bg-hover)",
+  soft: "bg-(--sys-color-primary-soft) text-(--sys-color-primary-soft-foreground)",
   // 테두리만 있는 배지. 테두리 표현(border·ring)과 글자색은 테마가 정한다.
   outline: "",
   neutral: "bg-(--sys-color-muted) text-(--sys-color-muted-foreground)",

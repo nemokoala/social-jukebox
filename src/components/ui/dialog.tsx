@@ -50,9 +50,11 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  variant = "default",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
+  variant?: "default" | "flush" | "media" | "fullscreen";
 }) {
   const styles = useAppearance();
   return (
@@ -60,7 +62,16 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
-        className={cn(styles.DialogContent, className)}
+        data-variant={variant}
+        className={cn(
+          styles.DialogContent,
+          variant !== "default" && "p-0",
+          (variant === "media" || variant === "fullscreen") &&
+            "rounded-none border-0 bg-transparent shadow-none",
+          variant === "fullscreen" &&
+            "h-dvh w-screen max-w-none sm:max-w-none bg-(--comp-dialog-fullscreen-bg) text-(--sys-color-on-media)",
+          className,
+        )}
         {...props}
       >
         {children}
